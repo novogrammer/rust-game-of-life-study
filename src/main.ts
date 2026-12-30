@@ -54,10 +54,10 @@ logValues(board);
 board.update();
 logValues(board);
 
-const benchmarkBoard = new Board(board.width(), board.height());
+const benchmarkBoard = new Board(128, 128);
 try {
   setupGlider(benchmarkBoard);
-  benchmark(benchmarkBoard, 1000);
+  benchmark(benchmarkBoard, 100_000);
 } finally {
   benchmarkBoard.free();
 }
