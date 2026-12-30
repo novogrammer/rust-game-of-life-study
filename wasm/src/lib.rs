@@ -1,6 +1,5 @@
 use wasm_bindgen::prelude::*;
 
-#[wasm_bindgen]
 pub struct Grid {
     width: u32,
     height: u32,
@@ -8,9 +7,7 @@ pub struct Grid {
 
 }
 
-#[wasm_bindgen]
 impl Grid{
-    #[wasm_bindgen(constructor)]
     pub fn new(width: u32, height: u32) -> Self {
         assert!(width > 0 && height > 0, "grid dimensions must be greater than zero");
         let len = (width as usize) * (height as usize);
