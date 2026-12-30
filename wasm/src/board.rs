@@ -41,6 +41,8 @@ impl Board {
     pub fn set(&mut self, index_x: i32, index_y: i32, value: u8) {
         self.ping.set(index_x, index_y, value);
     }
+    pub fn dump(&self) -> Vec<u8> {
+        self.ping.buffer.clone()
     }
     pub fn update(&mut self) {
         for index_y in 0..(self.height as i32) {
@@ -124,6 +126,29 @@ mod tests {
 
         assert_eq!(board.ping.buffer, vec![1, 0, 0, 1]);
         assert_eq!(board.pong.buffer, vec![1, 1, 1, 1]);
+    }
+
+    #[test]
+    fn dump_returns_buffer_copy() {
+        let mut board = Board::new(3, 2);
+        board.ping.buffer.copy_from_slice(&[
+            0, 1, 0,
+            1, 0, 1,
+        ]);
+        board.pong.buffer.copy_from_slice(&[
+            1, 0, 1,
+            0, 1, 0,
+        ]);
+
+        let mut values = board.dump();
+        assert_eq!(values, vec![0, 1, 0, 1, 0, 1]);
+
+        values[0] = 1;
+        assert_eq!(board.get(0, 0), 0);
+
+        board.set(1, 0, 0);
+        assert_eq!(values[1], 1);
+        assert_eq!(board.dump(), vec![0, 0, 0, 1, 0, 1]);
     }
 
     #[test]
