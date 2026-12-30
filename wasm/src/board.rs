@@ -38,7 +38,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn new_sets_board_dimensions() {
+    fn new_initializes_fields() {
         let board = Board::new(100, 80);
 
         assert_eq!(board.width(), 100);

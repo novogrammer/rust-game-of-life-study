@@ -32,7 +32,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn new_initializes_grid_dimensions_and_zeroed_cells() {
+    fn new_initializes_fields() {
         let grid = Grid::new(3, 2);
 
         assert_eq!(grid.width, 3);
@@ -53,7 +53,7 @@ mod tests {
     }
 
     #[test]
-    fn calc_index_returns_expected_index() {
+    fn calc_index_wraps_coordinates() {
         let grid = Grid::new(3, 2);
         let cases = [
             (0, 0, 0),
@@ -76,7 +76,7 @@ mod tests {
     }
 
     #[test]
-    fn get_returns_cells_at_wrapped_coordinates() {
+    fn get_returns_cell_value() {
         let mut grid = Grid::new(3, 2);
         grid.buffer.copy_from_slice(&[0, 1, 0, 1, 0, 1]);
 
