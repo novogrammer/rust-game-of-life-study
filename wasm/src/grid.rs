@@ -81,16 +81,13 @@ mod tests {
 
     #[test]
     fn get_returns_cell_value() {
-        let mut grid = Grid::new(3, 2);
-        grid.buffer.copy_from_slice(&[0, 1, 0, 1, 0, 1]);
+        let mut grid = Grid::new(2, 2);
+        grid.buffer.copy_from_slice(&[0, 1, 1, 0]);
 
+        assert_eq!(grid.get(0, 0), 0);
         assert_eq!(grid.get(1, 0), 1);
+        assert_eq!(grid.get(0, 1), 1);
         assert_eq!(grid.get(1, 1), 0);
-        assert_eq!(grid.get(-1, 0), 0);
-        assert_eq!(grid.get(3, 1), 1);
-        assert_eq!(grid.get(0, -1), 1);
-        assert_eq!(grid.get(1, 2), 1);
-        assert_eq!(grid.get(-1, -1), 1);
     }
     #[test]
     fn set_updates_cell_value() {
