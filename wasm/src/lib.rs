@@ -55,6 +55,9 @@ impl Board {
     pub fn height(&self) -> u32 {
         self.height
     }
+    pub fn swap(&mut self) {
+        std::mem::swap(&mut self.ping, &mut self.pong);
+    }
 }
 
 #[cfg(test)]
@@ -129,5 +132,16 @@ mod tests {
         assert_eq!(board.ping.height, 80);
         assert_eq!(board.pong.width, 100);
         assert_eq!(board.pong.height, 80);
+    }
+    #[test]
+    fn swap_exchanges_buffers() {
+        let mut board = Board::new(2, 2);
+        board.ping.buffer.copy_from_slice(&[1, 0, 0, 1]);
+        board.pong.buffer.copy_from_slice(&[0, 1, 1, 0]);
+
+        board.swap();
+
+        assert_eq!(board.ping.buffer, vec![0, 1, 1, 0]);
+        assert_eq!(board.pong.buffer, vec![1, 0, 0, 1]);
     }
 }
