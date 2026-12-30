@@ -8,6 +8,10 @@ pub(crate) struct Grid {
 impl Grid{
     pub(crate) fn new(width: u32, height: u32) -> Self {
         assert!(width > 0 && height > 0, "grid dimensions must be greater than zero");
+        assert!(
+            width <= i32::MAX as u32 && height <= i32::MAX as u32,
+            "grid dimensions must not exceed i32::MAX"
+        );
         let len = (width as usize) * (height as usize);
         Self {
             width,
@@ -15,16 +19,16 @@ impl Grid{
             buffer:vec![0; len],
         }
     }
-    pub(crate) fn calc_index(&self,index_x:i64,index_y:i64) -> usize {
-        let x=index_x.rem_euclid(self.width as i64) as usize;
-        let y=index_y.rem_euclid(self.height as i64) as usize;
+    pub(crate) fn calc_index(&self,index_x:i32,index_y:i32) -> usize {
+        let x=index_x.rem_euclid(self.width as i32) as usize;
+        let y=index_y.rem_euclid(self.height as i32) as usize;
         y * (self.width as usize) + x
     }
-    pub(crate) fn get(&self,index_x:i64,index_y:i64) -> u8{
+    pub(crate) fn get(&self,index_x:i32,index_y:i32) -> u8{
         let index = self.calc_index(index_x,index_y);
         self.buffer[index]
     }
-    pub(crate) fn set(&mut self,index_x:i64,index_y:i64,value:u8) {
+    pub(crate) fn set(&mut self,index_x:i32,index_y:i32,value:u8) {
         let index = self.calc_index(index_x,index_y);
         self.buffer[index]=value;
     }
@@ -54,6 +58,18 @@ mod tests {
     #[should_panic(expected = "grid dimensions must be greater than zero")]
     fn new_rejects_zero_height() {
         Grid::new(3, 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "grid dimensions must not exceed i32::MAX")]
+    fn new_rejects_width_above_i32_max() {
+        Grid::new(i32::MAX as u32 + 1, 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "grid dimensions must not exceed i32::MAX")]
+    fn new_rejects_height_above_i32_max() {
+        Grid::new(1, i32::MAX as u32 + 1);
     }
 
     #[test]

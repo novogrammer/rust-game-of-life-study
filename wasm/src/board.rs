@@ -28,10 +28,10 @@ impl Board {
     pub fn height(&self) -> u32 {
         self.height
     }
-    pub fn get(&self, index_x: i64, index_y: i64) -> u8 {
+    pub fn get(&self, index_x: i32, index_y: i32) -> u8 {
         self.ping.get(index_x, index_y)
     }
-    pub fn set(&mut self, index_x: i64, index_y: i64, value: u8) {
+    pub fn set(&mut self, index_x: i32, index_y: i32, value: u8) {
         self.ping.set(index_x, index_y, value);
     }
     pub fn swap(&mut self) {
