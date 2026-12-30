@@ -4,7 +4,7 @@ import init, { Board } from '../wasm/pkg/wasm.js';
 
 await init();
 
-const board = new Board(2, 2);
+const board = new Board(8, 8);
 
 function logValues(board: Board) {
   const width = board.width();
@@ -16,13 +16,19 @@ function logValues(board: Board) {
     ).join("\n")
   );
 }
+function setupGlider(board:Board){
+  board.set(1,0,1);
+  board.set(2,1,1);
+  board.set(0,2,1);
+  board.set(1,2,1);
+  board.set(2,2,1);
+}
 logValues(board);
-board.set(0,0,1);
-board.set(1,0,1);
-board.set(0,1,1);
-board.set(1,1,1);
+setupGlider(board);
 logValues(board);
+board.update();
 logValues(board);
+board.update();
 logValues(board);
 
 
