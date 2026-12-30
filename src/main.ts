@@ -6,22 +6,25 @@ await init();
 
 const board = new Board(2, 2);
 
-function logValues(){
+function logValues(board: Board) {
+  const width = board.width();
+  const height = board.height();
+
   console.log(
-    [[0, 0], [1, 0], [0, 1], [1, 1]]
-      .map(([x, y]) => board.get(x, y))
-      .join(",")
+    Array.from({ length: height }, (_, y) =>
+      Array.from({ length: width }, (_, x) => board.get(x, y)).join(",")
+    ).join("\n")
   );
 }
-logValues();
+logValues(board);
 board.set(0,0,1);
 board.set(1,0,1);
 board.set(0,1,1);
 board.set(1,1,1);
-logValues();
+logValues(board);
 board.swap();
-logValues();
+logValues(board);
 board.swap();
-logValues();
+logValues(board);
 
 
