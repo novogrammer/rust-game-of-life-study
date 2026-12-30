@@ -1,7 +1,7 @@
 pub struct Grid {
-    pub(super) width: u32,
-    pub(super) height: u32,
-    pub(super) buffer: Vec<u8>,
+    pub(crate) width: u32,
+    pub(crate) height: u32,
+    pub(crate) buffer: Vec<u8>,
 
 }
 
