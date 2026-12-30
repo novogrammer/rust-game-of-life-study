@@ -41,8 +41,6 @@ impl Board {
     pub fn set(&mut self, index_x: i32, index_y: i32, value: u8) {
         self.ping.set(index_x, index_y, value);
     }
-    pub fn swap(&mut self) {
-        std::mem::swap(&mut self.ping, &mut self.pong);
     }
     pub fn update(&mut self) {
         for index_y in 0..(self.height as i32) {
@@ -54,6 +52,12 @@ impl Board {
             }
         }
         self.swap();
+    }
+}
+
+impl Board {
+    fn swap(&mut self) {
+        std::mem::swap(&mut self.ping, &mut self.pong);
     }
 }
 

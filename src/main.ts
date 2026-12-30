@@ -22,9 +22,7 @@ board.set(1,0,1);
 board.set(0,1,1);
 board.set(1,1,1);
 logValues(board);
-board.swap();
 logValues(board);
-board.swap();
 logValues(board);
 
 
