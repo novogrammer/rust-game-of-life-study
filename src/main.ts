@@ -23,6 +23,29 @@ function setupGlider(board:Board){
   board.set(1,2,1);
   board.set(2,2,1);
 }
+
+function benchmark(board: Board, iterations: number) {
+  for (let i = 0; i < 100; i++) {
+    board.update();
+  }
+
+  const start = performance.now();
+
+  for (let i = 0; i < iterations; i++) {
+    board.update();
+  }
+
+  const elapsed = performance.now() - start;
+
+  console.log({
+    width: board.width(),
+    height: board.height(),
+    iterations,
+    totalMs: elapsed,
+    msPerUpdate: elapsed / iterations,
+  });
+}
+
 logValues(board);
 setupGlider(board);
 logValues(board);
@@ -31,4 +54,11 @@ logValues(board);
 board.update();
 logValues(board);
 
+const benchmarkBoard = new Board(board.width(), board.height());
+try {
+  setupGlider(benchmarkBoard);
+  benchmark(benchmarkBoard, 1000);
+} finally {
+  benchmarkBoard.free();
+}
 
