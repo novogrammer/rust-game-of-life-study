@@ -2,6 +2,13 @@ use wasm_bindgen::prelude::*;
 
 use crate::grid::Grid;
 
+fn next_state(current_state: u8, neighbor_count: u8) -> u8 {
+    match neighbor_count {
+        3 => 1,
+        2 => current_state,
+        _ => 0,
+    }
+}
 #[wasm_bindgen]
 pub struct Board {
     width: u32,
@@ -37,11 +44,41 @@ impl Board {
     pub fn swap(&mut self) {
         std::mem::swap(&mut self.ping, &mut self.pong);
     }
+    pub fn update(&mut self) {
+        for index_y in 0..(self.height as i32) {
+            for index_x in 0..(self.width as i32) {
+                let neighbor_count=self.ping.count_neighbors(index_x, index_y);
+                let current_state = self.ping.get(index_x,index_y);
+                let next_state = next_state(current_state, neighbor_count);
+                self.pong.set(index_x,index_y,next_state);
+            }
+        }
+        self.swap();
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn next_state_returns_next_cell_value() {
+        // 列は周囲の生存数0〜8、行は現在の状態0・1。
+        let expected = [
+            [0, 0, 0, 1, 0, 0, 0, 0, 0],
+            [0, 0, 1, 1, 0, 0, 0, 0, 0],
+        ];
+
+        for (current_state, row) in expected.iter().enumerate() {
+            for (neighbor_count, &value) in row.iter().enumerate() {
+                assert_eq!(
+                    next_state(current_state as u8, neighbor_count as u8),
+                    value,
+                    "current_state: {current_state}, neighbor_count: {neighbor_count}"
+                );
+            }
+        }
+    }
 
     #[test]
     fn new_initializes_fields() {
@@ -95,5 +132,50 @@ mod tests {
 
         assert_eq!(board.ping.buffer, vec![0, 1, 1, 0]);
         assert_eq!(board.pong.buffer, vec![1, 0, 0, 1]);
+    }
+
+    #[test]
+    fn update_advances_generation() {
+        let mut board = Board::new(5, 5);
+        // 左右の端をまたぐ横3セルが、縦3セルと交互に変化する。
+        board.ping.buffer.copy_from_slice(&[
+            0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0,
+            1, 1, 0, 0, 1,
+            0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0,
+        ]);
+
+        let expected_generations = [
+            [
+                [0, 0, 0, 0, 0],
+                [1, 0, 0, 0, 0],
+                [1, 0, 0, 0, 0],
+                [1, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0],
+            ],
+            [
+                [0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0],
+                [1, 1, 0, 0, 1],
+                [0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0],
+            ],
+        ];
+
+        for (generation, expected) in expected_generations.iter().enumerate() {
+            board.update();
+
+            for (y, row) in expected.iter().enumerate() {
+                for (x, &value) in row.iter().enumerate() {
+                    assert_eq!(
+                        board.get(x as i32, y as i32),
+                        value,
+                        "generation: {}, coordinates: ({x}, {y})",
+                        generation + 1
+                    );
+                }
+            }
+        }
     }
 }
