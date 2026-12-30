@@ -24,6 +24,10 @@ impl Grid{
         let index = self.calc_index(index_x,index_y);
         self.buffer[index]
     }
+    pub(crate) fn set(&mut self,index_x:i64,index_y:i64,value:u8) {
+        let index = self.calc_index(index_x,index_y);
+        self.buffer[index]=value;
+    }
 
 }
 
@@ -87,5 +91,26 @@ mod tests {
         assert_eq!(grid.get(0, -1), 1);
         assert_eq!(grid.get(1, 2), 1);
         assert_eq!(grid.get(-1, -1), 1);
+    }
+    #[test]
+    fn set_updates_cell_value() {
+        let mut grid = Grid::new(2, 2);
+        grid.buffer.copy_from_slice(&[0, 1, 1, 0]);
+
+        assert_eq!(grid.get(0, 0), 0);
+        assert_eq!(grid.get(1, 0), 1);
+        assert_eq!(grid.get(0, 1), 1);
+        assert_eq!(grid.get(1, 1), 0);
+
+        grid.set(0,0,1);
+        assert_eq!(grid.get(0, 0), 1);
+        grid.set(1,0,0);
+        assert_eq!(grid.get(1, 0), 0);
+        grid.set(0,1,0);
+        assert_eq!(grid.get(0, 1), 0);
+        grid.set(1,1,1);
+        assert_eq!(grid.get(1, 1),1);
+        assert_eq!(grid.buffer, vec![1, 0, 0, 1]);
+
     }
 }
