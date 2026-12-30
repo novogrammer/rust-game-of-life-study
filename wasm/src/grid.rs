@@ -2,7 +2,6 @@ pub(crate) struct Grid {
     pub(crate) width: u32,
     pub(crate) height: u32,
     pub(crate) buffer: Vec<u8>,
-
 }
 
 impl Grid{
@@ -31,6 +30,18 @@ impl Grid{
     pub(crate) fn set(&mut self,index_x:i32,index_y:i32,value:u8) {
         let index = self.calc_index(index_x,index_y);
         self.buffer[index]=value;
+    }
+    pub(crate) fn count_neighbors(&self,index_x:i32,index_y:i32) -> u8{
+        let mut count:u8=0;
+        for dy in -1..=1 {
+            for dx in -1..=1 {
+                if dy == 0 && dx == 0 {
+                    continue;
+                }
+                count += self.get(index_x + dx,index_y + dy);
+            }
+        }
+        count
     }
 
 }
@@ -92,6 +103,38 @@ mod tests {
 
         for (x, y, expected) in cases {
             assert_eq!(grid.calc_index(x, y), expected, "coordinates: ({x}, {y})");
+        }
+    }
+
+    #[test]
+    fn count_neighbors_returns_live_count() {
+        let mut grid = Grid::new(5, 5);
+        assert_eq!(grid.count_neighbors(2, 2), 0);
+
+        grid.buffer.copy_from_slice(&[
+            1, 1, 1, 0, 0,
+            1, 1, 1, 0, 0,
+            1, 1, 1, 0, 0,
+            0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0,
+        ]);
+
+        let expected = [
+            [3, 5, 3, 2, 2],
+            [5, 8, 5, 3, 3],
+            [3, 5, 3, 2, 2],
+            [2, 3, 2, 1, 1],
+            [2, 3, 2, 1, 1],
+        ];
+
+        for (y, row) in expected.iter().enumerate() {
+            for (x, &count) in row.iter().enumerate() {
+                assert_eq!(
+                    grid.count_neighbors(x as i32, y as i32),
+                    count,
+                    "coordinates: ({x}, {y})"
+                );
+            }
         }
     }
 
