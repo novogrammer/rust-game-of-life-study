@@ -1,4 +1,4 @@
-pub struct Grid {
+pub(crate) struct Grid {
     pub(crate) width: u32,
     pub(crate) height: u32,
     pub(crate) buffer: Vec<u8>,
@@ -6,7 +6,7 @@ pub struct Grid {
 }
 
 impl Grid{
-    pub fn new(width: u32, height: u32) -> Self {
+    pub(crate) fn new(width: u32, height: u32) -> Self {
         assert!(width > 0 && height > 0, "grid dimensions must be greater than zero");
         let len = (width as usize) * (height as usize);
         Self {
@@ -15,12 +15,12 @@ impl Grid{
             buffer:vec![0; len],
         }
     }
-    pub fn calc_index(&self,index_x:i64,index_y:i64) -> usize {
+    pub(crate) fn calc_index(&self,index_x:i64,index_y:i64) -> usize {
         let x=index_x.rem_euclid(self.width as i64) as usize;
         let y=index_y.rem_euclid(self.height as i64) as usize;
         y * (self.width as usize) + x
     }
-    pub fn get(&self,index_x:i64,index_y:i64) -> u8{
+    pub(crate) fn get(&self,index_x:i64,index_y:i64) -> u8{
         let index = self.calc_index(index_x,index_y);
         self.buffer[index]
     }
