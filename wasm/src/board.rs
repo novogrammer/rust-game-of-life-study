@@ -1,4 +1,4 @@
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "parallel", not(target_arch = "wasm32")))]
 use rayon::prelude::*;
 use wasm_bindgen::prelude::*;
 
@@ -51,7 +51,7 @@ impl Board {
     pub fn dump(&self) -> Vec<u8> {
         self.ping.buffer.clone()
     }
-    #[cfg(not(target_arch = "wasm32"))]
+    #[cfg(all(feature = "parallel", not(target_arch = "wasm32")))]
     pub fn update(&mut self) {
         let width = self.width as usize;
         let height = self.height as usize;
@@ -97,7 +97,7 @@ impl Board {
         self.swap();
     }
 
-    #[cfg(target_arch = "wasm32")]
+    #[cfg(not(all(feature = "parallel", not(target_arch = "wasm32"))))]
     pub fn update(&mut self) {
         let width = self.width as usize;
         let height = self.height as usize;

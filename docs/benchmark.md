@@ -1,7 +1,7 @@
 # 更新処理の計測方法と基準値
 
 Rust版は、横3セルの合計を中間バッファーに作り、縦に合計して自分自身を引く2段階の畳み込み版を採用している。
-ネイティブはRayonで行単位に並列実行し、Wasmは逐次実行する。
+ネイティブは既定で逐次実行し、`--features parallel` でRayonによる行単位の並列実行に切り替える。Wasmはfeatureによらず逐次実行する。
 ブラウザー3方式の基準値と、ネイティブ並列化前を含む過去の数値を分けて記録する。
 
 ## 計測対象と手順
@@ -173,7 +173,7 @@ JavaScript版に対する更新速度は、WasmのJS反復が約2.76倍、Rust�
 Rust版は全セルを横・縦の2段階で走査する。
 横方向で `ping` の左・中央・右を合計して `horizontal_sums` に書き、全横合計が揃ってから、縦方向で中間値3行を足し、元の現在セルを引いて8近傍数を求める。
 同じ `next_state` で次状態を決めて `pong` に書き、最後に `ping` / `pong` を交換する。
-ネイティブは各段階の行をRayonで並列実行し、Wasmは従来どおり逐次実行する。
+ネイティブの `parallel` feature有効時は各段階の行をRayonで並列実行し、featureなしとWasmは逐次実行する。
 JavaScript版は従来の各セルで8近傍を直接読む方式のまま。
 
 両実装とも処理量は盤面サイズに比例し、1世代の時間計算量は `O(width × height)`。
@@ -229,9 +229,16 @@ npm run build
 
 [`wasm/src/board.rs`](../wasm/src/board.rs) の `update_many_benchmark` は `#[ignore]` 付きのテスト。
 通常の `cargo test` ではスキップし、計測したいときだけ次を実行する。
+featureなしでは逐次版を測る。
 
 ```sh
 cargo test --release --manifest-path wasm/Cargo.toml update_many_benchmark -- --ignored --nocapture --test-threads=1
+```
+
+ネイティブの並列版を測る場合は `--features parallel` を付ける。
+
+```sh
+cargo test --release --manifest-path wasm/Cargo.toml --features parallel update_many_benchmark -- --ignored --nocapture --test-threads=1
 ```
 
 128×128にグライダーを配置し、100世代のウォームアップ後、`update_many(10_000)` を `Instant` で計測する。
@@ -245,7 +252,7 @@ JS→Wasmの境界通過に加え、コンパイル先・最適化・ランタ�
 ブラウザーの3方式との差を、そのままWasm由来のオーバーヘッドとは解釈しない。
 このテストはネイティブ向けにのみコンパイルする。
 
-現在の本体ではRayonのグローバルスレッドプールで更新する。
+`parallel` feature有効時はRayonのグローバルスレッドプールで更新する。
 スレッド数を指定する場合は、上記コマンドの前に `RAYON_NUM_THREADS=4` などを付ける。
 `--test-threads=1` はテスト関数の同時実行数であり、Rayonのスレッド数は制限しない。
 初回のプール初期化はウォームアップ中に行われる。

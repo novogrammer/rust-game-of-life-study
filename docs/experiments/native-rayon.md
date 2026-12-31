@@ -2,18 +2,19 @@
 
 ## 結果と扱い
 
-**一時コピーで比較した後、ネイティブはRayonで並列処理、Wasmは従来の逐次処理とする構成を本体へ採用した。**
+**一時コピーで比較した後、ネイティブは `parallel` featureで逐次・Rayon並列を選択し、Wasmは逐次処理を保つ構成を本体へ採用した。**
 
 採用の目的は、ネイティブの並列処理とWasmの逐次処理を両立すること。
 以下の数値と「比較実験時」の検証結果は、採用前の一時コピーでの記録であり、本体反映後の再計測値ではない。
-本体ではRayonの既定のグローバルスレッドプールを使用し、この実験の専用プールや固定スレッド数は持ち込んでいない。
+本体はfeatureなしでは逐次処理、ネイティブかつ `--features parallel` で並列処理になる。Wasmはfeatureを指定しても逐次処理。
+並列版はRayonの既定のグローバルスレッドプールを使用し、この実験の専用プールや固定スレッド数は持ち込んでいない。
 
 128×128では4スレッドの中央値で約10〜11%短縮したが、逐次版より遅い測定もあり、安定した改善とは言い切れない。
 8スレッドでは中央値でも遅くなった。一方、1024×1024では8スレッドで採用前の逐次版の約3.7〜4.0倍の速度になった。
 今回の実装では、盤面が大きいほど並列化の効果が出た。
 
 128×128での速度改善だけを採用理由にはしていない。
-盤面サイズによる切り替えや分割方法の追加調整は行わず、まずコンパイル先で切り替える単純な構成を採用した。
+盤面サイズによる切り替えや分割方法の追加調整は行わず、featureとコンパイル先で切り替える構成を採用した。
 現在の仕様は [spec.md](../spec.md) を参照。Wasmの並列化は試していない。
 
 ## 試した構造
@@ -46,7 +47,7 @@ self.swap();
 毎世代、2回の並列走査が完了するのを待つ構造になる。
 行ごとにOSスレッドを作るわけではなく、Rayonが行の処理を既存のワーカースレッドに割り振る。
 
-ネイティブ用の `update` とRayonのimportに `#[cfg(not(target_arch = "wasm32"))]` を付け、
+比較実験のコピーでは、ネイティブ用の `update` とRayonのimportに `#[cfg(not(target_arch = "wasm32"))]` を付け、
 `#[cfg(target_arch = "wasm32")]` の `update` には現在の逐次処理をそのまま残した。
 依存はユーザーが追加済みのネイティブ限定Rayonを利用し、新しいツールの導入・依存追加・ネットワーク取得は行っていない。
 
@@ -146,6 +147,8 @@ Wasmの実行・ブラウザー確認・速度計測は未実施。
 
 ## 本体反映後の確認
 
+### feature導入前の確認
+
 - `cargo test --offline --manifest-path wasm/Cargo.toml`：19件成功、計測用1件ignored。
 - `RAYON_NUM_THREADS=4 cargo test --offline --release --manifest-path wasm/Cargo.toml`：19件成功、計測用1件ignored。
 - `npm run build:wasm`：wasm-optを含む通常のリリースビルドが成功。サンドボックス内ではツールキャッシュへのアクセスで失敗したため、同じコマンドを通常の権限で再実行した。
@@ -154,6 +157,39 @@ Wasmの実行・ブラウザー確認・速度計測は未実施。
 
 本体反映後の速度計測とブラウザーでの動作確認は実施していない。
 既存の実験集計JSONは、比較時点の条件と結果を示す記録として変更していない。
+
+### parallel feature導入後の確認とテスト手順
+
+Rayonをネイティブ限定のoptional依存に変更し、`parallel = ["dep:rayon"]` を追加した。
+既定のfeatureは空。並列用のimportと `update` は
+`#[cfg(all(feature = "parallel", not(target_arch = "wasm32")))]` で選び、
+それ以外では共通の逐次 `update` を使う。
+計算処理と既存テストの内容は変えず、同じテストを両方の構成で実行した。
+
+プロジェクトルートから次のコマンドでテストできる。
+
+```sh
+cargo test --offline --manifest-path wasm/Cargo.toml
+RAYON_NUM_THREADS=4 cargo test --offline --manifest-path wasm/Cargo.toml --features parallel
+```
+
+各コマンドに `--release` を追加した構成も実行した。
+
+| 本体の構成 | debug | release |
+| --- | --- | --- |
+| featureなし・逐次版 | 19件成功・計測用1件ignored | 19件成功・計測用1件ignored |
+| `parallel`・4スレッドの並列版 | 19件成功・計測用1件ignored | 19件成功・計測用1件ignored |
+
+Wasmは次の2構成でリリースビルドに成功した。実行テストではなく、コンパイルの確認。
+
+```sh
+cargo build --offline --release --manifest-path wasm/Cargo.toml --target wasm32-unknown-unknown
+cargo build --offline --release --manifest-path wasm/Cargo.toml --target wasm32-unknown-unknown --features parallel
+```
+
+`cargo tree --offline` で、ネイティブは `parallel` 有効時だけRayonを含み、
+Wasmはfeatureの有無にかかわらずRayonを含まないことも確認した。
+feature導入後の速度計測・ブラウザー確認は実施していない。
 
 ## 記録と再実行
 
