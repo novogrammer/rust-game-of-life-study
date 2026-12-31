@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "status": "temporary-copy experiment only; not adopted",
+  "source_commit": "e503ed3e0f7886d4ad94cb47ca26ca2504088dd9",
+  "source_sha256": {
+    "wasm/Cargo.toml": "441d95741d52aaa1b309ce20bf9967828fe0e409273311db038e968cce9685c3",
+    "wasm/Cargo.lock": "8aa3f149e217fd82aebdd88f025ac5145cba0647e0bce22bf9cace6604dc1a06",
+    "wasm/src/lib.rs": "5392941fd24d838fbac09076cf2ff739d8659ab763cb59faf7d399ffa4d13518",
+    "wasm/src/board.rs": "810fa4d5d26e7e64706e5308174c6b11496ac27e318daf558b60f634eb809bc7",
+    "wasm/src/grid.rs": "5579933346e102d87b5405c49f710ef58b641bac06d668a8047bf33514bde14e"
+  },
+  "environment": {
+    "date_local": "2026-12-31T15:45:12.619382+09:00",
+    "cpu": "Apple M1 Pro",
+    "os": "macOS 27.3.1 (26C91)",
+    "rustc": "1.101.0",
+    "llvm": "23.1.8",
+    "target": "aarch64-apple-darwin",
+    "profile": "release",
+    "additional_profile_settings": false,
+    "profiler_attached": false
+  },
+  "conditions": {
+    "width": 128,
+    "height": 128,
+    "warmup_updates": 100,
+    "timed_updates": 10000,
+    "repeats_per_workload_and_variant": 6,
+    "workloads": {
+      "glider": "[(1,0),(2,1),(0,2),(1,2),(2,2)]",
+      "random": "xorshift64 seed 0x123456789abcdef, high bit after each state update, row-major"
+    },
+    "execution": "fresh process and board per sample; sequential; alternate AB/BA and workload order",
+    "loop_counter_type": "i32 in both variants"
+  },
+  "variants": {
+    "baseline": "current loop_shared implementation, unchanged except common ignored benchmark",
+    "row_slices": "create top/current/bottom source row slices and one mutable target row slice per y; index rows by left/x/right; unchanged wrapping, rule, data layout and API"
+  },
+  "timing_summary": {
+    "glider": {
+      "baseline": {
+        "median_ms": 516.110146,
+        "min_ms": 512.81,
+        "max_ms": 523.695541,
+        "all_ms": [
+          516.357625,
+          512.81,
+          513.380125,
+          516.682334,
+          515.862667,
+          523.695541
+        ]
+      },
+      "row_slices": {
+        "median_ms": 323.758917,
+        "min_ms": 322.149917,
+        "max_ms": 329.19,
+        "all_ms": [
+          322.44875,
+          322.149917,
+          323.305125,
+          324.270209,
+          324.212709,
+          329.19
+        ]
+      },
+      "comparison": {
+        "time_reduction_pct": 37.26941438581988,
+        "speedup": 1.59411870654361
+      }
+    },
+    "random": {
+      "baseline": {
+        "median_ms": 623.1619795,
+        "min_ms": 619.706834,
+        "max_ms": 627.840292,
+        "all_ms": [
+          620.64975,
+          619.706834,
+          627.840292,
+          624.028584,
+          622.295375,
+          627.309042
+        ]
+      },
+      "row_slices": {
+        "median_ms": 438.6476665,
+        "min_ms": 437.115666,
+        "max_ms": 441.212208,
+        "all_ms": [
+          438.379166,
+          438.916167,
+          441.212208,
+          439.136833,
+          437.115666,
+          437.922417
+        ]
+      },
+      "comparison": {
+        "time_reduction_pct": 29.60936627553029,
+        "speedup": 1.4206435531100676
+      }
+    }
+  },
+  "measurements": [
+    {
+      "round": 1,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 516.357625,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 1,
+      "workload": "glider",
+      "variant": "row_slices",
+      "order": 2,
+      "total_ms": 322.44875,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 1,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 620.64975,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 1,
+      "workload": "random",
+      "variant": "row_slices",
+      "order": 2,
+      "total_ms": 438.379166,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 2,
+      "workload": "random",
+      "variant": "row_slices",
+      "order": 1,
+      "total_ms": 438.916167,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 2,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 619.706834,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 2,
+      "workload": "glider",
+      "variant": "row_slices",
+      "order": 1,
+      "total_ms": 322.149917,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 2,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 512.81,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 3,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 513.380125,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 3,
+      "workload": "glider",
+      "variant": "row_slices",
+      "order": 2,
+      "total_ms": 323.305125,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 3,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 627.840292,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 3,
+      "workload": "random",
+      "variant": "row_slices",
+      "order": 2,
+      "total_ms": 441.212208,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 4,
+      "workload": "random",
+      "variant": "row_slices",
+      "order": 1,
+      "total_ms": 439.136833,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 4,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 624.028584,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 4,
+      "workload": "glider",
+      "variant": "row_slices",
+      "order": 1,
+      "total_ms": 324.270209,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 4,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 516.682334,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 5,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 515.862667,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 5,
+      "workload": "glider",
+      "variant": "row_slices",
+      "order": 2,
+      "total_ms": 324.212709,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 5,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 622.295375,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 5,
+      "workload": "random",
+      "variant": "row_slices",
+      "order": 2,
+      "total_ms": 437.115666,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 6,
+      "workload": "random",
+      "variant": "row_slices",
+      "order": 1,
+      "total_ms": 437.922417,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 6,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 627.309042,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 6,
+      "workload": "glider",
+      "variant": "row_slices",
+      "order": 1,
+      "total_ms": 329.19,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 6,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 523.695541,
+      "digest": "6f9d9f4435a690fa"
+    }
+  ],
+  "codegen": {
+    "baseline": {
+      "static_instruction_count_including_cold_paths": 181,
+      "instruction_histogram": {
+        "stp": 10,
+        "add": 41,
+        "ldr": 10,
+        "cmp": 19,
+        "b.le": 1,
+        "cneg": 1,
+        "b.lt": 1,
+        "mov": 16,
+        "neg": 1,
+        "sub": 8,
+        "sdiv": 2,
+        "msub": 2,
+        "and": 2,
+        "sxtw": 2,
+        "mul": 3,
+        "csinc": 1,
+        "cmn": 1,
+        "csel": 2,
+        "b.hs": 10,
+        "ldur": 1,
+        "ld1.b": 7,
+        "addv.8b": 1,
+        "fmov": 1,
+        "b.eq": 1,
+        "b.ne": 3,
+        "b": 3,
+        "ldurb": 1,
+        "sturb": 1,
+        "ldp": 7,
+        "ret": 1,
+        "adrp": 10,
+        "bl": 10,
+        "madd": 1
+      },
+      "inner_loop_bounds_branch_sites": 10,
+      "inner_loop_bounds_branches": [
+        "b.hs\tLBB13_30",
+        "b.hs\tLBB13_27",
+        "b.hs\tLBB13_31",
+        "b.hs\tLBB13_25",
+        "b.hs\tLBB13_28",
+        "b.hs\tLBB13_29",
+        "b.hs\tLBB13_32",
+        "b.hs\tLBB13_23",
+        "b.hs\tLBB13_24",
+        "b.hs\tLBB13_26"
+      ],
+      "selected_back_edge_interval_instruction_histogram": {
+        "cmn": 1,
+        "sub": 5,
+        "sdiv": 1,
+        "msub": 1,
+        "and": 1,
+        "add": 22,
+        "sxtw": 1,
+        "csel": 1,
+        "cmp": 13,
+        "b.hs": 10,
+        "ldur": 1,
+        "ld1.b": 7,
+        "addv.8b": 1,
+        "fmov": 1,
+        "b.eq": 1,
+        "b.ne": 2,
+        "mov": 2,
+        "b": 2,
+        "ldurb": 1,
+        "sturb": 1
+      },
+      "bounds_branches_outside_inner_loop": [],
+      "inner_loop_back_edge": "b.ne\tLBB13_4",
+      "all_bounds_branch_sites": 10,
+      "non_panic_calls": []
+    },
+    "row_slices": {
+      "static_instruction_count_including_cold_paths": 171,
+      "instruction_histogram": {
+        "stp": 9,
+        "add": 34,
+        "ldr": 5,
+        "cmp": 18,
+        "b.le": 2,
+        "ldp": 10,
+        "cneg": 1,
+        "mov": 20,
+        "neg": 1,
+        "b": 5,
+        "b.eq": 3,
+        "sub": 5,
+        "sdiv": 3,
+        "msub": 3,
+        "and": 3,
+        "sxtw": 3,
+        "mul": 5,
+        "csinc": 2,
+        "adds": 2,
+        "b.hs": 3,
+        "b.hi": 8,
+        "ldurb": 1,
+        "sturb": 1,
+        "cmn": 1,
+        "csel": 1,
+        "ld1.b": 7,
+        "addv.8b": 1,
+        "fmov": 1,
+        "b.ne": 2,
+        "ret": 1,
+        "adrp": 5,
+        "bl": 5
+      },
+      "inner_loop_bounds_branch_sites": 1,
+      "inner_loop_bounds_branches": [
+        "b.hs\tLBB13_31"
+      ],
+      "selected_back_edge_interval_instruction_histogram": {
+        "add": 12,
+        "ldurb": 1,
+        "sturb": 1,
+        "cmp": 3,
+        "b.eq": 2,
+        "sub": 3,
+        "sdiv": 1,
+        "msub": 1,
+        "and": 1,
+        "sxtw": 1,
+        "b.hs": 1,
+        "cmn": 1,
+        "csel": 1,
+        "ldr": 1,
+        "ld1.b": 7,
+        "addv.8b": 1,
+        "fmov": 1
+      },
+      "bounds_branches_outside_inner_loop": [
+        "b.hs\tLBB13_26",
+        "b.hi\tLBB13_26",
+        "b.hi\tLBB13_28",
+        "b.hi\tLBB13_27",
+        "b.hi\tLBB13_30",
+        "b.hs\tLBB13_26",
+        "b.hi\tLBB13_26",
+        "b.hi\tLBB13_28",
+        "b.hi\tLBB13_27",
+        "b.hi\tLBB13_29"
+      ],
+      "inner_loop_back_edge": "b.eq\tLBB13_10",
+      "all_bounds_branch_sites": 11,
+      "non_panic_calls": []
+    }
+  },
+  "normal_path_checks": {
+    "baseline": {
+      "per_cell_bounds_failure_branches": 10,
+      "per_row_slice_range_checks": 0,
+      "sdiv_per_cell": 1,
+      "sdiv_per_row": 1
+    },
+    "row_slices": {
+      "per_cell_bounds_failure_branches": 1,
+      "per_row_slice_range_checks": 5,
+      "sdiv_per_cell": 1,
+      "sdiv_per_row": 1
+    },
+    "counting_method": "manually verified normal positive-dimension path; branch sites from assembly; not hardware event counts; static whole-function histograms also contain unused width<=0 paths"
+  },
+  "verification": {
+    "debug_tests_each": "19 passed, 0 failed, 2 ignored",
+    "release_tests_each": "19 passed, 0 failed, 2 ignored",
+    "update_reference_coverage": "666 small initial patterns x 12 generations; 4 larger shapes x 3 seeds x 32 generations",
+    "benchmark_tests": "24 passed, 0 failed",
+    "glider_digest": "6f9d9f4435a690fa",
+    "random_digest": "2cbbb72c6763189c",
+    "digest_algorithm": "FNV-1a 64-bit outside the timed region; matches previous baseline",
+    "original_source_and_cargo_hashes_unchanged": true,
+    "new_profiling_or_hardware_counters": false,
+    "wasm_or_browser_compared": false
+  },
+  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-row-slices-2026-12-31"
+}

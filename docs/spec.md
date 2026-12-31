@@ -77,11 +77,12 @@ Rustでライフゲームの盤面と世代更新を実装し、Wasm経由でTyp
 全セルを `pong` に書き終えた後、非公開の `swap()` で2つの `Grid` を交換する。
 セルデータ全体のコピーは行わない。次の更新で `pong` の全セルを上書きするため、事前のクリアは不要。
 
-`Board::update` 内で添字を共有して近傍数を計算する。
+`Board::update` 内で添字を共有し、行スライスを使って近傍数を計算する。
 
 - yループで `top_row_start`・`current_row_start`・`bottom_row_start` を求め、その行の全セルで共有する。これらはy座標ではなく、各行の先頭の添字。
+- その位置から幅と同じ長さの `top_row`・`current_row`・`bottom_row` と、書き込み先の `target_row` を借用する。セル値はコピーしない。
 - xループで折り返した左右のx座標を求め、上・中央・下の行の読み取りで共有する。
-- 中央を除く8セルを `ping.buffer` から直接読み、現在セルの添字 `current_row_start + x` で `pong.buffer` に結果を書く。
+- 中央を除く8セルを3行のスライスから読み、`current_row[x]` と近傍数から次状態を求めて `target_row[x]` に書く。
 - 走査座標は `i32`、配列の添字は `usize` とする。追加の対応表は保持しない。
 
 `next_state(current_state, neighbor_count)` は `board.rs` 内の非公開関数とし、
@@ -91,6 +92,7 @@ Rustでライフゲームの盤面と世代更新を実装し、Wasm経由でTyp
 
 添字の共有は可読性と追加データ構造が不要なことを考慮して採用した。
 [比較実験](experiments/native-index-sharing.md) で速かったx・y別の事前計算は、現時点では採用しない。
+さらに [行スライス化の比較](experiments/native-row-slices.md) で、行の長さを明示することによる境界確認の削減と速度改善を確認し、行スライス版を採用した。
 
 ## JavaScript版
 

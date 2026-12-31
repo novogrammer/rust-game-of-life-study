@@ -2,7 +2,8 @@
 
 - [現在の仕様](spec.md)：盤面、更新ルール、公開APIと内部構造。
 - [計測方法と基準値](benchmark.md)：採用実装の計測条件・参考値とビルド方法。
-- [添字共有後のRustネイティブの実行時プロファイル](native-profile-shared.md)：現在の更新処理を再計測し、PCと生成コードで重い領域を照合。
+- [行スライス導入前のRustネイティブの実行時プロファイル](native-profile-shared.md)：添字共有版を再計測し、PCと生成コードで重い領域を照合。
+- [行スライス化の比較と採用判断](experiments/native-row-slices.md)：行の長さを明示した際の境界確認とネイティブ速度の変化。比較後に本体へ採用。
 - [変更前のRustネイティブの実行時プロファイル](native-profile.md)：Time Profilerで取得した負荷の分布、重い箇所、集計データ。
 - [変更前のRustネイティブのCPUカウンター](native-cpu-counters.md)：命令帯域の内訳、分岐予測ミス、L1データキャッシュ・TLBミス。
 - [一時コピーでの近傍計算の改善比較](experiments/native-neighbors.md)：ループ展開・座標計算の共有・インライン化のネイティブ比較。未採用。

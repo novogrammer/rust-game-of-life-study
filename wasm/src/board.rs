@@ -55,22 +55,26 @@ impl Board {
             let current_row_start = y as usize * width;
             let bottom_row_start = (y + 1).rem_euclid(height as i32) as usize * width;
 
+            let top_row = &source[top_row_start..top_row_start + width];
+            let current_row = &source[current_row_start..current_row_start + width];
+            let bottom_row = &source[bottom_row_start..bottom_row_start + width];
+            let target_row = &mut target[current_row_start..current_row_start + width];
+
             for x in 0..width as i32 {
                 let left = (x - 1).rem_euclid(width as i32) as usize;
                 let right = (x + 1).rem_euclid(width as i32) as usize;
                 let x = x as usize;
-                let neighbor_count = source[top_row_start + left]
-                    + source[top_row_start + x]
-                    + source[top_row_start + right]
-                    + source[current_row_start + left]
-                    + source[current_row_start + right]
-                    + source[bottom_row_start + left]
-                    + source[bottom_row_start + x]
-                    + source[bottom_row_start + right];
+                let neighbor_count = top_row[left]
+                    + top_row[x]
+                    + top_row[right]
+                    + current_row[left]
+                    + current_row[right]
+                    + bottom_row[left]
+                    + bottom_row[x]
+                    + bottom_row[right];
 
-                let index = current_row_start + x;
-                let current_state = source[index];
-                target[index] = next_state(current_state, neighbor_count);
+                let current_state = current_row[x];
+                target_row[x] = next_state(current_state, neighbor_count);
             }
         }
         self.swap();
