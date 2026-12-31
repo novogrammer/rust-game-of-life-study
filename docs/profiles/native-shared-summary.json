@@ -1,0 +1,905 @@
+{
+  "method": "Time Profiler weights; samples whose stack contains Board::update, including warmup; raw PCs joined by timestamp and thread; code regions are sample locations, not isolated instruction costs",
+  "regionDefinitions": [
+    {
+      "name": "row_setup",
+      "startImageOffset": "0xebc",
+      "endImageOffsetExclusive": "0xf5c"
+    },
+    {
+      "name": "index_and_bounds",
+      "startImageOffset": "0xf5c",
+      "endImageOffsetExclusive": "0xff4"
+    },
+    {
+      "name": "loads_and_sum",
+      "startImageOffset": "0xff4",
+      "endImageOffsetExclusive": "0x1040"
+    },
+    {
+      "name": "state_rule",
+      "startImageOffset": "0x1040",
+      "endImageOffsetExclusive": "0x1068"
+    },
+    {
+      "name": "write_and_x_loop",
+      "startImageOffset": "0x1068",
+      "endImageOffsetExclusive": "0x1088"
+    },
+    {
+      "name": "row_advance_swap_return",
+      "startImageOffset": "0x1088",
+      "endImageOffsetExclusive": "0x10e0"
+    }
+  ],
+  "runs": [
+    {
+      "input": "run-1-time-profile.xml.gz",
+      "processSampleRows": 525,
+      "processSampleWeightMs": 525.0,
+      "updateSampleRows": 521,
+      "updateSampleWeightMs": 521.0,
+      "inclusive": [
+        {
+          "name": "Board::update",
+          "sampleWeightMs": 521.0,
+          "percentOfUpdateSamples": 100.0
+        },
+        {
+          "name": "Board::update_many",
+          "sampleWeightMs": 521.0,
+          "percentOfUpdateSamples": 100.0
+        },
+        {
+          "name": "slice::index",
+          "sampleWeightMs": 77.0,
+          "percentOfUpdateSamples": 14.779270633397314
+        },
+        {
+          "name": "i32::rem_euclid",
+          "sampleWeightMs": 72.0,
+          "percentOfUpdateSamples": 13.81957773512476
+        },
+        {
+          "name": "next_state",
+          "sampleWeightMs": 29.0,
+          "percentOfUpdateSamples": 5.566218809980806
+        }
+      ],
+      "self": [
+        {
+          "name": "Board::update",
+          "sampleWeightMs": 328.0,
+          "percentOfUpdateSamples": 62.95585412667946
+        },
+        {
+          "name": "slice::index",
+          "sampleWeightMs": 77.0,
+          "percentOfUpdateSamples": 14.779270633397314
+        },
+        {
+          "name": "i32::rem_euclid",
+          "sampleWeightMs": 72.0,
+          "percentOfUpdateSamples": 13.81957773512476
+        },
+        {
+          "name": "next_state",
+          "sampleWeightMs": 29.0,
+          "percentOfUpdateSamples": 5.566218809980806
+        },
+        {
+          "name": "Range::next",
+          "sampleWeightMs": 15.0,
+          "percentOfUpdateSamples": 2.8790786948176583
+        }
+      ],
+      "selfBySourceLocation": [
+        {
+          "name": "wasm/src/board.rs:65",
+          "sampleWeightMs": 328.0,
+          "percentOfUpdateSamples": 62.95585412667946
+        },
+        {
+          "name": "rust/library/core/src/slice/index.rs:238",
+          "sampleWeightMs": 77.0,
+          "percentOfUpdateSamples": 14.779270633397314
+        },
+        {
+          "name": "rust/library/core/src/num/int_macros.rs:3294",
+          "sampleWeightMs": 72.0,
+          "percentOfUpdateSamples": 13.81957773512476
+        },
+        {
+          "name": "wasm/src/board.rs:6",
+          "sampleWeightMs": 29.0,
+          "percentOfUpdateSamples": 5.566218809980806
+        },
+        {
+          "name": "rust/library/core/src/iter/range.rs:1100",
+          "sampleWeightMs": 15.0,
+          "percentOfUpdateSamples": 2.8790786948176583
+        }
+      ],
+      "updateSampleWeightByCoreMs": {
+        "CPU 7 (P Core)": 121.0,
+        "CPU 2 (P Core)": 47.0,
+        "CPU 3 (P Core)": 44.0,
+        "CPU 6 (P Core)": 137.0,
+        "CPU 5 (P Core)": 20.0,
+        "CPU 4 (P Core)": 29.0,
+        "CPU 8 (P Core)": 43.0,
+        "CPU 9 (P Core)": 80.0
+      },
+      "raw_pc_input": "run-1-raw-samples.xml.gz",
+      "totalMs": 530.686958,
+      "msPerUpdate": 0.053068696,
+      "matchedRawPcRows": 521,
+      "binaryUUIDs": [
+        "92A0A154-3CF7-341D-8561-D923D4D0053B"
+      ],
+      "symbolicatedAddressMinusRawPcCounts": {
+        "1": 521
+      },
+      "codeRegions": [
+        {
+          "name": "index_and_bounds",
+          "sampleWeightMs": 305.0,
+          "percentOfUpdateSamples": 58.54126679462572
+        },
+        {
+          "name": "loads_and_sum",
+          "sampleWeightMs": 112.0,
+          "percentOfUpdateSamples": 21.497120921305182
+        },
+        {
+          "name": "state_rule",
+          "sampleWeightMs": 69.0,
+          "percentOfUpdateSamples": 13.24376199616123
+        },
+        {
+          "name": "write_and_x_loop",
+          "sampleWeightMs": 20.0,
+          "percentOfUpdateSamples": 3.838771593090211
+        },
+        {
+          "name": "row_advance_swap_return",
+          "sampleWeightMs": 15.0,
+          "percentOfUpdateSamples": 2.8790786948176583
+        }
+      ],
+      "topRawPcs": [
+        {
+          "imageOffset": "0xf78",
+          "instruction": "csel\tx9, xzr, x26, eq",
+          "sampleWeightMs": 72.0,
+          "percentOfUpdateSamples": 13.81957773512476
+        },
+        {
+          "imageOffset": "0x103c",
+          "instruction": "fmov\tw10, s0",
+          "sampleWeightMs": 60.0,
+          "percentOfUpdateSamples": 11.516314779270633
+        },
+        {
+          "imageOffset": "0x1064",
+          "instruction": "mov\tw10, #0x0",
+          "sampleWeightMs": 40.0,
+          "percentOfUpdateSamples": 7.677543186180422
+        },
+        {
+          "imageOffset": "0xfbc",
+          "instruction": "add\tx15, x23, x11",
+          "sampleWeightMs": 35.0,
+          "percentOfUpdateSamples": 6.717850287907869
+        },
+        {
+          "imageOffset": "0xf98",
+          "instruction": "add\tx12, x9, x21",
+          "sampleWeightMs": 31.0,
+          "percentOfUpdateSamples": 5.950095969289827
+        },
+        {
+          "imageOffset": "0xfa4",
+          "instruction": "add\tx13, x22, x11",
+          "sampleWeightMs": 30.0,
+          "percentOfUpdateSamples": 5.758157389635317
+        },
+        {
+          "imageOffset": "0xfd8",
+          "instruction": "add\tx11, x9, x23",
+          "sampleWeightMs": 29.0,
+          "percentOfUpdateSamples": 5.566218809980806
+        },
+        {
+          "imageOffset": "0x1028",
+          "instruction": "ld1.b\t{ v0 }[5], [x15]",
+          "sampleWeightMs": 28.0,
+          "percentOfUpdateSamples": 5.3742802303262955
+        },
+        {
+          "imageOffset": "0xfb0",
+          "instruction": "add\tx14, x9, x22",
+          "sampleWeightMs": 24.0,
+          "percentOfUpdateSamples": 4.606525911708253
+        },
+        {
+          "imageOffset": "0xfe4",
+          "instruction": "add\tx9, x5, x26",
+          "sampleWeightMs": 22.0,
+          "percentOfUpdateSamples": 4.222648752399232
+        },
+        {
+          "imageOffset": "0xf88",
+          "instruction": "add\tx12, x21, x26",
+          "sampleWeightMs": 20.0,
+          "percentOfUpdateSamples": 3.838771593090211
+        },
+        {
+          "imageOffset": "0x1074",
+          "instruction": "sturb\tw10, [x9, #-0x1]",
+          "sampleWeightMs": 20.0,
+          "percentOfUpdateSamples": 3.838771593090211
+        }
+      ],
+      "remEuclidRawPcs": [
+        {
+          "imageOffset": "0xf78",
+          "instruction": "csel\tx9, xzr, x26, eq",
+          "sampleWeightMs": 72.0
+        }
+      ],
+      "updateFrameSourceLineWeightMs": {
+        "65": 521.0
+      }
+    },
+    {
+      "input": "run-2-time-profile.xml.gz",
+      "processSampleRows": 527,
+      "processSampleWeightMs": 527.0,
+      "updateSampleRows": 523,
+      "updateSampleWeightMs": 523.0,
+      "inclusive": [
+        {
+          "name": "Board::update",
+          "sampleWeightMs": 523.0,
+          "percentOfUpdateSamples": 100.0
+        },
+        {
+          "name": "Board::update_many",
+          "sampleWeightMs": 523.0,
+          "percentOfUpdateSamples": 100.0
+        },
+        {
+          "name": "slice::index",
+          "sampleWeightMs": 110.0,
+          "percentOfUpdateSamples": 21.032504780114724
+        },
+        {
+          "name": "i32::rem_euclid",
+          "sampleWeightMs": 70.0,
+          "percentOfUpdateSamples": 13.38432122370937
+        },
+        {
+          "name": "next_state",
+          "sampleWeightMs": 22.0,
+          "percentOfUpdateSamples": 4.2065009560229445
+        }
+      ],
+      "self": [
+        {
+          "name": "Board::update",
+          "sampleWeightMs": 310.0,
+          "percentOfUpdateSamples": 59.27342256214149
+        },
+        {
+          "name": "slice::index",
+          "sampleWeightMs": 110.0,
+          "percentOfUpdateSamples": 21.032504780114724
+        },
+        {
+          "name": "i32::rem_euclid",
+          "sampleWeightMs": 70.0,
+          "percentOfUpdateSamples": 13.38432122370937
+        },
+        {
+          "name": "next_state",
+          "sampleWeightMs": 22.0,
+          "percentOfUpdateSamples": 4.2065009560229445
+        },
+        {
+          "name": "Range::next",
+          "sampleWeightMs": 11.0,
+          "percentOfUpdateSamples": 2.1032504780114722
+        }
+      ],
+      "selfBySourceLocation": [
+        {
+          "name": "wasm/src/board.rs:64",
+          "sampleWeightMs": 310.0,
+          "percentOfUpdateSamples": 59.27342256214149
+        },
+        {
+          "name": "rust/library/core/src/slice/index.rs:238",
+          "sampleWeightMs": 110.0,
+          "percentOfUpdateSamples": 21.032504780114724
+        },
+        {
+          "name": "rust/library/core/src/num/int_macros.rs:3294",
+          "sampleWeightMs": 70.0,
+          "percentOfUpdateSamples": 13.38432122370937
+        },
+        {
+          "name": "wasm/src/board.rs:6",
+          "sampleWeightMs": 22.0,
+          "percentOfUpdateSamples": 4.2065009560229445
+        },
+        {
+          "name": "rust/library/core/src/iter/range.rs:1100",
+          "sampleWeightMs": 11.0,
+          "percentOfUpdateSamples": 2.1032504780114722
+        }
+      ],
+      "updateSampleWeightByCoreMs": {
+        "CPU 2 (P Core)": 64.0,
+        "CPU 3 (P Core)": 41.0,
+        "CPU 4 (P Core)": 29.0,
+        "CPU 6 (P Core)": 197.0,
+        "CPU 5 (P Core)": 43.0,
+        "CPU 8 (P Core)": 38.0,
+        "CPU 7 (P Core)": 69.0,
+        "CPU 9 (P Core)": 42.0
+      },
+      "raw_pc_input": "run-2-raw-samples.xml.gz",
+      "totalMs": 534.062458,
+      "msPerUpdate": 0.053406246,
+      "matchedRawPcRows": 523,
+      "binaryUUIDs": [
+        "92A0A154-3CF7-341D-8561-D923D4D0053B"
+      ],
+      "symbolicatedAddressMinusRawPcCounts": {
+        "1": 523
+      },
+      "codeRegions": [
+        {
+          "name": "index_and_bounds",
+          "sampleWeightMs": 309.0,
+          "percentOfUpdateSamples": 59.08221797323136
+        },
+        {
+          "name": "loads_and_sum",
+          "sampleWeightMs": 127.0,
+          "percentOfUpdateSamples": 24.282982791587
+        },
+        {
+          "name": "state_rule",
+          "sampleWeightMs": 54.0,
+          "percentOfUpdateSamples": 10.325047801147228
+        },
+        {
+          "name": "write_and_x_loop",
+          "sampleWeightMs": 22.0,
+          "percentOfUpdateSamples": 4.2065009560229445
+        },
+        {
+          "name": "row_advance_swap_return",
+          "sampleWeightMs": 11.0,
+          "percentOfUpdateSamples": 2.1032504780114722
+        }
+      ],
+      "topRawPcs": [
+        {
+          "imageOffset": "0x103c",
+          "instruction": "fmov\tw10, s0",
+          "sampleWeightMs": 72.0,
+          "percentOfUpdateSamples": 13.766730401529637
+        },
+        {
+          "imageOffset": "0xf78",
+          "instruction": "csel\tx9, xzr, x26, eq",
+          "sampleWeightMs": 70.0,
+          "percentOfUpdateSamples": 13.38432122370937
+        },
+        {
+          "imageOffset": "0xf88",
+          "instruction": "add\tx12, x21, x26",
+          "sampleWeightMs": 44.0,
+          "percentOfUpdateSamples": 8.413001912045889
+        },
+        {
+          "imageOffset": "0xfd8",
+          "instruction": "add\tx11, x9, x23",
+          "sampleWeightMs": 38.0,
+          "percentOfUpdateSamples": 7.265774378585086
+        },
+        {
+          "imageOffset": "0x1064",
+          "instruction": "mov\tw10, #0x0",
+          "sampleWeightMs": 32.0,
+          "percentOfUpdateSamples": 6.118546845124283
+        },
+        {
+          "imageOffset": "0xfa4",
+          "instruction": "add\tx13, x22, x11",
+          "sampleWeightMs": 28.0,
+          "percentOfUpdateSamples": 5.353728489483748
+        },
+        {
+          "imageOffset": "0xfe4",
+          "instruction": "add\tx9, x5, x26",
+          "sampleWeightMs": 26.0,
+          "percentOfUpdateSamples": 4.97131931166348
+        },
+        {
+          "imageOffset": "0x1028",
+          "instruction": "ld1.b\t{ v0 }[5], [x15]",
+          "sampleWeightMs": 26.0,
+          "percentOfUpdateSamples": 4.97131931166348
+        },
+        {
+          "imageOffset": "0x102c",
+          "instruction": "ld1.b\t{ v0 }[6], [x28]",
+          "sampleWeightMs": 24.0,
+          "percentOfUpdateSamples": 4.588910133843212
+        },
+        {
+          "imageOffset": "0xf98",
+          "instruction": "add\tx12, x9, x21",
+          "sampleWeightMs": 23.0,
+          "percentOfUpdateSamples": 4.397705544933078
+        },
+        {
+          "imageOffset": "0xfc8",
+          "instruction": "add\tx11, x23, x26",
+          "sampleWeightMs": 23.0,
+          "percentOfUpdateSamples": 4.397705544933078
+        },
+        {
+          "imageOffset": "0x1074",
+          "instruction": "sturb\tw10, [x9, #-0x1]",
+          "sampleWeightMs": 22.0,
+          "percentOfUpdateSamples": 4.2065009560229445
+        }
+      ],
+      "remEuclidRawPcs": [
+        {
+          "imageOffset": "0xf78",
+          "instruction": "csel\tx9, xzr, x26, eq",
+          "sampleWeightMs": 70.0
+        }
+      ],
+      "updateFrameSourceLineWeightMs": {
+        "64": 523.0
+      }
+    },
+    {
+      "input": "run-3-time-profile.xml.gz",
+      "processSampleRows": 524,
+      "processSampleWeightMs": 524.0,
+      "updateSampleRows": 520,
+      "updateSampleWeightMs": 520.0,
+      "inclusive": [
+        {
+          "name": "Board::update",
+          "sampleWeightMs": 520.0,
+          "percentOfUpdateSamples": 100.0
+        },
+        {
+          "name": "Board::update_many",
+          "sampleWeightMs": 520.0,
+          "percentOfUpdateSamples": 100.0
+        },
+        {
+          "name": "slice::index",
+          "sampleWeightMs": 84.0,
+          "percentOfUpdateSamples": 16.153846153846153
+        },
+        {
+          "name": "i32::rem_euclid",
+          "sampleWeightMs": 77.0,
+          "percentOfUpdateSamples": 14.807692307692308
+        },
+        {
+          "name": "next_state",
+          "sampleWeightMs": 25.0,
+          "percentOfUpdateSamples": 4.8076923076923075
+        }
+      ],
+      "self": [
+        {
+          "name": "Board::update",
+          "sampleWeightMs": 329.0,
+          "percentOfUpdateSamples": 63.26923076923077
+        },
+        {
+          "name": "slice::index",
+          "sampleWeightMs": 84.0,
+          "percentOfUpdateSamples": 16.153846153846153
+        },
+        {
+          "name": "i32::rem_euclid",
+          "sampleWeightMs": 77.0,
+          "percentOfUpdateSamples": 14.807692307692308
+        },
+        {
+          "name": "next_state",
+          "sampleWeightMs": 25.0,
+          "percentOfUpdateSamples": 4.8076923076923075
+        },
+        {
+          "name": "Range::next",
+          "sampleWeightMs": 5.0,
+          "percentOfUpdateSamples": 0.9615384615384616
+        }
+      ],
+      "selfBySourceLocation": [
+        {
+          "name": "wasm/src/board.rs:64",
+          "sampleWeightMs": 329.0,
+          "percentOfUpdateSamples": 63.26923076923077
+        },
+        {
+          "name": "rust/library/core/src/slice/index.rs:238",
+          "sampleWeightMs": 84.0,
+          "percentOfUpdateSamples": 16.153846153846153
+        },
+        {
+          "name": "rust/library/core/src/num/int_macros.rs:3294",
+          "sampleWeightMs": 77.0,
+          "percentOfUpdateSamples": 14.807692307692308
+        },
+        {
+          "name": "wasm/src/board.rs:6",
+          "sampleWeightMs": 25.0,
+          "percentOfUpdateSamples": 4.8076923076923075
+        },
+        {
+          "name": "rust/library/core/src/iter/range.rs:1100",
+          "sampleWeightMs": 5.0,
+          "percentOfUpdateSamples": 0.9615384615384616
+        }
+      ],
+      "updateSampleWeightByCoreMs": {
+        "CPU 5 (P Core)": 49.0,
+        "CPU 4 (P Core)": 76.0,
+        "CPU 3 (P Core)": 67.0,
+        "CPU 8 (P Core)": 43.0,
+        "CPU 2 (P Core)": 90.0,
+        "CPU 6 (P Core)": 119.0,
+        "CPU 9 (P Core)": 57.0,
+        "CPU 7 (P Core)": 19.0
+      },
+      "raw_pc_input": "run-3-raw-samples.xml.gz",
+      "totalMs": 521.423417,
+      "msPerUpdate": 0.052142342,
+      "matchedRawPcRows": 520,
+      "binaryUUIDs": [
+        "92A0A154-3CF7-341D-8561-D923D4D0053B"
+      ],
+      "symbolicatedAddressMinusRawPcCounts": {
+        "1": 520
+      },
+      "codeRegions": [
+        {
+          "name": "index_and_bounds",
+          "sampleWeightMs": 301.0,
+          "percentOfUpdateSamples": 57.88461538461539
+        },
+        {
+          "name": "loads_and_sum",
+          "sampleWeightMs": 126.0,
+          "percentOfUpdateSamples": 24.23076923076923
+        },
+        {
+          "name": "state_rule",
+          "sampleWeightMs": 63.0,
+          "percentOfUpdateSamples": 12.115384615384615
+        },
+        {
+          "name": "write_and_x_loop",
+          "sampleWeightMs": 25.0,
+          "percentOfUpdateSamples": 4.8076923076923075
+        },
+        {
+          "name": "row_advance_swap_return",
+          "sampleWeightMs": 5.0,
+          "percentOfUpdateSamples": 0.9615384615384616
+        }
+      ],
+      "topRawPcs": [
+        {
+          "imageOffset": "0xf78",
+          "instruction": "csel\tx9, xzr, x26, eq",
+          "sampleWeightMs": 77.0,
+          "percentOfUpdateSamples": 14.807692307692308
+        },
+        {
+          "imageOffset": "0x103c",
+          "instruction": "fmov\tw10, s0",
+          "sampleWeightMs": 72.0,
+          "percentOfUpdateSamples": 13.846153846153847
+        },
+        {
+          "imageOffset": "0x1064",
+          "instruction": "mov\tw10, #0x0",
+          "sampleWeightMs": 37.0,
+          "percentOfUpdateSamples": 7.115384615384615
+        },
+        {
+          "imageOffset": "0xf98",
+          "instruction": "add\tx12, x9, x21",
+          "sampleWeightMs": 31.0,
+          "percentOfUpdateSamples": 5.961538461538462
+        },
+        {
+          "imageOffset": "0x1028",
+          "instruction": "ld1.b\t{ v0 }[5], [x15]",
+          "sampleWeightMs": 29.0,
+          "percentOfUpdateSamples": 5.576923076923077
+        },
+        {
+          "imageOffset": "0xfa4",
+          "instruction": "add\tx13, x22, x11",
+          "sampleWeightMs": 29.0,
+          "percentOfUpdateSamples": 5.576923076923077
+        },
+        {
+          "imageOffset": "0xfd8",
+          "instruction": "add\tx11, x9, x23",
+          "sampleWeightMs": 28.0,
+          "percentOfUpdateSamples": 5.384615384615385
+        },
+        {
+          "imageOffset": "0xfc8",
+          "instruction": "add\tx11, x23, x26",
+          "sampleWeightMs": 27.0,
+          "percentOfUpdateSamples": 5.1923076923076925
+        },
+        {
+          "imageOffset": "0x1074",
+          "instruction": "sturb\tw10, [x9, #-0x1]",
+          "sampleWeightMs": 25.0,
+          "percentOfUpdateSamples": 4.8076923076923075
+        },
+        {
+          "imageOffset": "0xfb0",
+          "instruction": "add\tx14, x9, x22",
+          "sampleWeightMs": 25.0,
+          "percentOfUpdateSamples": 4.8076923076923075
+        },
+        {
+          "imageOffset": "0x102c",
+          "instruction": "ld1.b\t{ v0 }[6], [x28]",
+          "sampleWeightMs": 21.0,
+          "percentOfUpdateSamples": 4.038461538461538
+        },
+        {
+          "imageOffset": "0xf88",
+          "instruction": "add\tx12, x21, x26",
+          "sampleWeightMs": 20.0,
+          "percentOfUpdateSamples": 3.8461538461538463
+        }
+      ],
+      "remEuclidRawPcs": [
+        {
+          "imageOffset": "0xf78",
+          "instruction": "csel\tx9, xzr, x26, eq",
+          "sampleWeightMs": 77.0
+        }
+      ],
+      "updateFrameSourceLineWeightMs": {
+        "64": 520.0
+      }
+    }
+  ],
+  "pooled": {
+    "updateSampleRows": 1564,
+    "updateSampleWeightMs": 1564.0,
+    "self": [
+      {
+        "name": "Board::update",
+        "sampleWeightMs": 967.0,
+        "percentOfUpdateSamples": 61.828644501278774
+      },
+      {
+        "name": "slice::index",
+        "sampleWeightMs": 271.0,
+        "percentOfUpdateSamples": 17.327365728900254
+      },
+      {
+        "name": "i32::rem_euclid",
+        "sampleWeightMs": 219.0,
+        "percentOfUpdateSamples": 14.002557544757034
+      },
+      {
+        "name": "next_state",
+        "sampleWeightMs": 76.0,
+        "percentOfUpdateSamples": 4.859335038363171
+      },
+      {
+        "name": "Range::next",
+        "sampleWeightMs": 31.0,
+        "percentOfUpdateSamples": 1.9820971867007673
+      }
+    ],
+    "inclusive": [
+      {
+        "name": "Board::update",
+        "sampleWeightMs": 1564.0,
+        "percentOfUpdateSamples": 100.0
+      },
+      {
+        "name": "Board::update_many",
+        "sampleWeightMs": 1564.0,
+        "percentOfUpdateSamples": 100.0
+      },
+      {
+        "name": "slice::index",
+        "sampleWeightMs": 271.0,
+        "percentOfUpdateSamples": 17.327365728900254
+      },
+      {
+        "name": "i32::rem_euclid",
+        "sampleWeightMs": 219.0,
+        "percentOfUpdateSamples": 14.002557544757034
+      },
+      {
+        "name": "next_state",
+        "sampleWeightMs": 76.0,
+        "percentOfUpdateSamples": 4.859335038363171
+      }
+    ],
+    "codeRegions": [
+      {
+        "name": "index_and_bounds",
+        "sampleWeightMs": 915.0,
+        "percentOfUpdateSamples": 58.50383631713555
+      },
+      {
+        "name": "loads_and_sum",
+        "sampleWeightMs": 365.0,
+        "percentOfUpdateSamples": 23.33759590792839
+      },
+      {
+        "name": "state_rule",
+        "sampleWeightMs": 186.0,
+        "percentOfUpdateSamples": 11.892583120204604
+      },
+      {
+        "name": "write_and_x_loop",
+        "sampleWeightMs": 67.0,
+        "percentOfUpdateSamples": 4.283887468030691
+      },
+      {
+        "name": "row_advance_swap_return",
+        "sampleWeightMs": 31.0,
+        "percentOfUpdateSamples": 1.9820971867007673
+      }
+    ],
+    "topRawPcs": [
+      {
+        "imageOffset": "0xf78",
+        "instruction": "csel\tx9, xzr, x26, eq",
+        "sampleWeightMs": 219.0,
+        "percentOfUpdateSamples": 14.002557544757034
+      },
+      {
+        "imageOffset": "0x103c",
+        "instruction": "fmov\tw10, s0",
+        "sampleWeightMs": 204.0,
+        "percentOfUpdateSamples": 13.043478260869565
+      },
+      {
+        "imageOffset": "0x1064",
+        "instruction": "mov\tw10, #0x0",
+        "sampleWeightMs": 109.0,
+        "percentOfUpdateSamples": 6.969309462915601
+      },
+      {
+        "imageOffset": "0xfd8",
+        "instruction": "add\tx11, x9, x23",
+        "sampleWeightMs": 95.0,
+        "percentOfUpdateSamples": 6.0741687979539645
+      },
+      {
+        "imageOffset": "0xfa4",
+        "instruction": "add\tx13, x22, x11",
+        "sampleWeightMs": 87.0,
+        "percentOfUpdateSamples": 5.562659846547315
+      },
+      {
+        "imageOffset": "0xf98",
+        "instruction": "add\tx12, x9, x21",
+        "sampleWeightMs": 85.0,
+        "percentOfUpdateSamples": 5.434782608695652
+      },
+      {
+        "imageOffset": "0xf88",
+        "instruction": "add\tx12, x21, x26",
+        "sampleWeightMs": 84.0,
+        "percentOfUpdateSamples": 5.370843989769821
+      },
+      {
+        "imageOffset": "0x1028",
+        "instruction": "ld1.b\t{ v0 }[5], [x15]",
+        "sampleWeightMs": 83.0,
+        "percentOfUpdateSamples": 5.30690537084399
+      },
+      {
+        "imageOffset": "0xfbc",
+        "instruction": "add\tx15, x23, x11",
+        "sampleWeightMs": 71.0,
+        "percentOfUpdateSamples": 4.539641943734015
+      },
+      {
+        "imageOffset": "0xfc8",
+        "instruction": "add\tx11, x23, x26",
+        "sampleWeightMs": 68.0,
+        "percentOfUpdateSamples": 4.3478260869565215
+      },
+      {
+        "imageOffset": "0x1074",
+        "instruction": "sturb\tw10, [x9, #-0x1]",
+        "sampleWeightMs": 67.0,
+        "percentOfUpdateSamples": 4.283887468030691
+      },
+      {
+        "imageOffset": "0x102c",
+        "instruction": "ld1.b\t{ v0 }[6], [x28]",
+        "sampleWeightMs": 65.0,
+        "percentOfUpdateSamples": 4.156010230179028
+      }
+    ]
+  },
+  "environment": {
+    "recording_date_local": "2026-12-31",
+    "first_recording_start_local": "2026-12-31T15:18:06.059+09:00",
+    "cpu": "Apple M1 Pro",
+    "memory_gb": 32,
+    "os": "macOS 27.3.1 (26C91)",
+    "instruments": "27.2 (27B52)",
+    "rustc": "1.101.0",
+    "llvm": "23.1.8",
+    "target": "aarch64-apple-darwin",
+    "template": "Time Profiler",
+    "sampling_interval_us": 1000
+  },
+  "build": {
+    "release": true,
+    "debug": 2,
+    "split_debuginfo": "packed",
+    "rustflags": "-C force-frame-pointers=yes",
+    "isolated_target_directory": true,
+    "binary_sha256": "3d90a4bfcdab7ceb143b04320b1b31fac6221a0f886c16d802357d9e357e4f97"
+  },
+  "source_commit": "45b9e6324b7c213ca8d80123b60c5c53523f43b2",
+  "source_sha256": {
+    "wasm/Cargo.toml": "441d95741d52aaa1b309ce20bf9967828fe0e409273311db038e968cce9685c3",
+    "wasm/Cargo.lock": "8aa3f149e217fd82aebdd88f025ac5145cba0647e0bce22bf9cace6604dc1a06",
+    "wasm/src/lib.rs": "5392941fd24d838fbac09076cf2ff739d8659ab763cb59faf7d399ffa4d13518",
+    "wasm/src/board.rs": "810fa4d5d26e7e64706e5308174c6b11496ac27e318daf558b60f634eb809bc7",
+    "wasm/src/grid.rs": "5579933346e102d87b5405c49f710ef58b641bac06d668a8047bf33514bde14e"
+  },
+  "conditions": {
+    "implementation": "adopted loop_shared in Board::update",
+    "width": 128,
+    "height": 128,
+    "initial_state": "glider",
+    "warmup_updates": 100,
+    "timed_updates": 10000,
+    "new_process_per_run": true,
+    "runs": 3,
+    "scope": "Board::update stack samples, including warmup; no in-source interval markers",
+    "input_flags": "update_many_benchmark --ignored --nocapture --test-threads=1"
+  },
+  "verification": {
+    "profile_benchmarks": "3 passed, 0 failed",
+    "unit_tests": "19 passed, 0 failed, 1 ignored",
+    "original_source_and_cargo_hashes_unchanged": true,
+    "raw_pc_matches": 1564,
+    "all_raw_pcs_aligned_to_4_bytes": true,
+    "all_recorded_update_samples_on_p_cores": true,
+    "wasm_or_browser_profiled": false,
+    "hardware_counters_remeasured": false
+  },
+  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-profile-shared-2026-12-31"
+}

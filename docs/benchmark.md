@@ -140,7 +140,8 @@ Rust版はyループで上・中央・下の行の先頭位置を、xループ�
 採用判断と変更前後の一時コピー比較は [添字共有の実験記録](experiments/native-index-sharing.md) に保存する。
 
 [Time Profiler](native-profile.md) と [CPUカウンター調査](native-cpu-counters.md) は、この共有を導入する前の実装の記録。
-共有版のプロファイル・CPUカウンターと、WasmのCPUカウンターによる調査は未実施。
+共有版は [変更後のTime Profiler調査](native-profile-shared.md) で再計測した。
+共有版のCPUカウンターと、WasmのCPUカウンターによる調査は未実施。
 
 ## リリースビルド
 
