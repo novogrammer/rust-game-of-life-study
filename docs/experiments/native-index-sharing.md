@@ -204,7 +204,8 @@ LLVM内部の判断過程は確認していない。
 この比較調査の間は、本体のRustソース、Cargo.toml、Cargo.lockのSHA-256が前後で一致することを確認した。
 追加インストール・依存のダウンロード・本体への最適化の取り込みは、この調査時点では行っていない。
 その後 `loop_shared` を本体に反映し、通常・リリースのテストとWasmの生成・Node.jsでの機能確認を行った。
-Wasm・ブラウザーの速度比較、大きな盤面・ほかのCPUでの測定は未実施。
+本体反映後にユーザーから共有されたブラウザー3方式の速度比較は [計測の基準値](../benchmark.md) に記録する。
+x・y別の事前計算とのWasmでの速度比較、大きな盤面・ほかのCPUでの測定は未実施。
 電源状態・コア固定・ほかのプロセスの負荷は制御していない。
 
 ## 保存データと再現
@@ -236,4 +237,4 @@ python3 "$INDEX_ARTIFACT_DIR/analyze-codegen.py" "$INDEX_ARTIFACT_DIR"
 予備比較の集計もローカル保管先に残すが、最終結果とは区別する。
 一時的なビルド先は取得時の
 `/var/folders/px/wvxtyf497_jb6551xd62cp9r0000gn/T/life-index-experiment-xq6lym9j/`。
-`loop_shared` を採用し、Wasmでの速度比較は別途行う。
+`loop_shared` を採用し、反映後のブラウザー3方式の結果は [計測の基準値](../benchmark.md) に記録する。
