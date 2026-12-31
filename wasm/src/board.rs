@@ -1,3 +1,5 @@
+#[cfg(not(target_arch = "wasm32"))]
+use rayon::prelude::*;
 use wasm_bindgen::prelude::*;
 
 use crate::grid::Grid;
@@ -49,6 +51,53 @@ impl Board {
     pub fn dump(&self) -> Vec<u8> {
         self.ping.buffer.clone()
     }
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn update(&mut self) {
+        let width = self.width as usize;
+        let height = self.height as usize;
+        let source = &self.ping.buffer;
+        let horizontal = &mut self.horizontal_sums;
+
+        // 横方向の3セル合計を行単位で並列に作る。
+        horizontal
+            .par_chunks_mut(width)
+            .enumerate()
+            .for_each(|(y, horizontal_row)| {
+                let row_start = y * width;
+                let source_row = &source[row_start..row_start + width];
+                for x in 0..width as i32 {
+                    let left = (x - 1).rem_euclid(width as i32) as usize;
+                    let right = (x + 1).rem_euclid(width as i32) as usize;
+                    let x = x as usize;
+                    horizontal_row[x] = source_row[left] + source_row[x] + source_row[right];
+                }
+            });
+
+        // 全行の横合計が揃ってから、次状態を行単位で並列に求める。
+        let target = &mut self.pong.buffer;
+        target
+            .par_chunks_mut(width)
+            .enumerate()
+            .for_each(|(y, target_row)| {
+                let y = y as i32;
+                let top_row_start = (y - 1).rem_euclid(height as i32) as usize * width;
+                let current_row_start = y as usize * width;
+                let bottom_row_start = (y + 1).rem_euclid(height as i32) as usize * width;
+                let top_row = &horizontal[top_row_start..top_row_start + width];
+                let current_row = &horizontal[current_row_start..current_row_start + width];
+                let bottom_row = &horizontal[bottom_row_start..bottom_row_start + width];
+                let source_row = &source[current_row_start..current_row_start + width];
+                for x in 0..width as i32 {
+                    let x = x as usize;
+                    let current_state = source_row[x];
+                    let neighbor_count = top_row[x] + current_row[x] + bottom_row[x] - current_state;
+                    target_row[x] = next_state(current_state, neighbor_count);
+                }
+            });
+        self.swap();
+    }
+
+    #[cfg(target_arch = "wasm32")]
     pub fn update(&mut self) {
         let width = self.width as usize;
         let height = self.height as usize;
