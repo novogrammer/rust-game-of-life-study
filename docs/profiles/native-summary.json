@@ -1,0 +1,509 @@
+{
+  "method": "Time Profiler sample weights; denominator is samples whose stack contains Board::update, including warmup",
+  "runs": [
+    {
+      "input": "native-run-1.xml.gz",
+      "processSampleRows": 1356,
+      "processSampleWeightMs": 1356.0,
+      "updateSampleRows": 1351,
+      "updateSampleWeightMs": 1351.0,
+      "inclusive": [
+        {
+          "name": "Board::update_many",
+          "sampleWeightMs": 1351.0,
+          "percentOfUpdateSamples": 100.0
+        },
+        {
+          "name": "Board::update",
+          "sampleWeightMs": 1351.0,
+          "percentOfUpdateSamples": 100.0
+        },
+        {
+          "name": "Grid::count_neighbors",
+          "sampleWeightMs": 1157.0,
+          "percentOfUpdateSamples": 85.64026646928201
+        },
+        {
+          "name": "Grid::get",
+          "sampleWeightMs": 616.0,
+          "percentOfUpdateSamples": 45.59585492227979
+        },
+        {
+          "name": "Grid::calc_index",
+          "sampleWeightMs": 257.0,
+          "percentOfUpdateSamples": 19.02294596595115
+        },
+        {
+          "name": "slice::index",
+          "sampleWeightMs": 234.0,
+          "percentOfUpdateSamples": 17.320503330866025
+        },
+        {
+          "name": "i32::rem_euclid",
+          "sampleWeightMs": 152.0,
+          "percentOfUpdateSamples": 11.250925240562546
+        },
+        {
+          "name": "next_state",
+          "sampleWeightMs": 69.0,
+          "percentOfUpdateSamples": 5.107327905255366
+        },
+        {
+          "name": "RangeInclusive::next",
+          "sampleWeightMs": 67.0,
+          "percentOfUpdateSamples": 4.959289415247964
+        },
+        {
+          "name": "Grid::set",
+          "sampleWeightMs": 41.0,
+          "percentOfUpdateSamples": 3.0347890451517396
+        },
+        {
+          "name": "slice::index_mut",
+          "sampleWeightMs": 3.0,
+          "percentOfUpdateSamples": 0.22205773501110287
+        }
+      ],
+      "self": [
+        {
+          "name": "Grid::count_neighbors",
+          "sampleWeightMs": 493.0,
+          "percentOfUpdateSamples": 36.49148778682457
+        },
+        {
+          "name": "slice::index",
+          "sampleWeightMs": 234.0,
+          "percentOfUpdateSamples": 17.320503330866025
+        },
+        {
+          "name": "i32::rem_euclid",
+          "sampleWeightMs": 152.0,
+          "percentOfUpdateSamples": 11.250925240562546
+        },
+        {
+          "name": "Grid::get",
+          "sampleWeightMs": 125.0,
+          "percentOfUpdateSamples": 9.25240562546262
+        },
+        {
+          "name": "Grid::calc_index",
+          "sampleWeightMs": 105.0,
+          "percentOfUpdateSamples": 7.772020725388601
+        },
+        {
+          "name": "next_state",
+          "sampleWeightMs": 69.0,
+          "percentOfUpdateSamples": 5.107327905255366
+        },
+        {
+          "name": "RangeInclusive::next",
+          "sampleWeightMs": 67.0,
+          "percentOfUpdateSamples": 4.959289415247964
+        },
+        {
+          "name": "Board::update",
+          "sampleWeightMs": 65.0,
+          "percentOfUpdateSamples": 4.811250925240563
+        },
+        {
+          "name": "Grid::set",
+          "sampleWeightMs": 38.0,
+          "percentOfUpdateSamples": 2.8127313101406366
+        },
+        {
+          "name": "slice::index_mut",
+          "sampleWeightMs": 3.0,
+          "percentOfUpdateSamples": 0.22205773501110287
+        }
+      ],
+      "selfBySourceLocation": [
+        {
+          "name": "wasm/src/grid.rs:41",
+          "sampleWeightMs": 493.0,
+          "percentOfUpdateSamples": 36.49148778682457
+        },
+        {
+          "name": "rust/library/core/src/slice/index.rs:238",
+          "sampleWeightMs": 234.0,
+          "percentOfUpdateSamples": 17.320503330866025
+        },
+        {
+          "name": "rust/library/core/src/num/int_macros.rs:3295",
+          "sampleWeightMs": 150.0,
+          "percentOfUpdateSamples": 11.102886750555145
+        },
+        {
+          "name": "wasm/src/grid.rs:28",
+          "sampleWeightMs": 125.0,
+          "percentOfUpdateSamples": 9.25240562546262
+        },
+        {
+          "name": "wasm/src/grid.rs:24",
+          "sampleWeightMs": 71.0,
+          "percentOfUpdateSamples": 5.255366395262769
+        },
+        {
+          "name": "wasm/src/board.rs:6",
+          "sampleWeightMs": 69.0,
+          "percentOfUpdateSamples": 5.107327905255366
+        },
+        {
+          "name": "rust/library/core/src/iter/range.rs:1531",
+          "sampleWeightMs": 67.0,
+          "percentOfUpdateSamples": 4.959289415247964
+        },
+        {
+          "name": "wasm/src/board.rs:50",
+          "sampleWeightMs": 65.0,
+          "percentOfUpdateSamples": 4.811250925240563
+        },
+        {
+          "name": "wasm/src/grid.rs:32",
+          "sampleWeightMs": 38.0,
+          "percentOfUpdateSamples": 2.8127313101406366
+        },
+        {
+          "name": "wasm/src/grid.rs:22",
+          "sampleWeightMs": 18.0,
+          "percentOfUpdateSamples": 1.3323464100666174
+        },
+        {
+          "name": "wasm/src/grid.rs:0",
+          "sampleWeightMs": 16.0,
+          "percentOfUpdateSamples": 1.1843079200592155
+        },
+        {
+          "name": "rust/library/core/src/slice/index.rs:245",
+          "sampleWeightMs": 3.0,
+          "percentOfUpdateSamples": 0.22205773501110287
+        },
+        {
+          "name": "rust/library/core/src/num/int_macros.rs:3294",
+          "sampleWeightMs": 2.0,
+          "percentOfUpdateSamples": 0.14803849000740193
+        }
+      ],
+      "updateSampleWeightByCoreMs": {
+        "CPU 4 (P Core)": 634.0,
+        "CPU 2 (P Core)": 271.0,
+        "CPU 5 (P Core)": 268.0,
+        "CPU 3 (P Core)": 92.0,
+        "CPU 8 (P Core)": 22.0,
+        "CPU 6 (P Core)": 44.0,
+        "CPU 7 (P Core)": 20.0
+      }
+    },
+    {
+      "input": "native-run-2.xml.gz",
+      "processSampleRows": 1371,
+      "processSampleWeightMs": 1371.0,
+      "updateSampleRows": 1370,
+      "updateSampleWeightMs": 1370.0,
+      "inclusive": [
+        {
+          "name": "Board::update_many",
+          "sampleWeightMs": 1370.0,
+          "percentOfUpdateSamples": 100.0
+        },
+        {
+          "name": "Board::update",
+          "sampleWeightMs": 1370.0,
+          "percentOfUpdateSamples": 100.0
+        },
+        {
+          "name": "Grid::count_neighbors",
+          "sampleWeightMs": 1177.0,
+          "percentOfUpdateSamples": 85.91240875912409
+        },
+        {
+          "name": "Grid::get",
+          "sampleWeightMs": 689.0,
+          "percentOfUpdateSamples": 50.29197080291971
+        },
+        {
+          "name": "Grid::calc_index",
+          "sampleWeightMs": 304.0,
+          "percentOfUpdateSamples": 22.18978102189781
+        },
+        {
+          "name": "slice::index",
+          "sampleWeightMs": 236.0,
+          "percentOfUpdateSamples": 17.226277372262775
+        },
+        {
+          "name": "i32::rem_euclid",
+          "sampleWeightMs": 196.0,
+          "percentOfUpdateSamples": 14.306569343065693
+        },
+        {
+          "name": "next_state",
+          "sampleWeightMs": 65.0,
+          "percentOfUpdateSamples": 4.744525547445256
+        },
+        {
+          "name": "RangeInclusive::next",
+          "sampleWeightMs": 58.0,
+          "percentOfUpdateSamples": 4.233576642335766
+        },
+        {
+          "name": "Grid::set",
+          "sampleWeightMs": 35.0,
+          "percentOfUpdateSamples": 2.5547445255474455
+        },
+        {
+          "name": "slice::index_mut",
+          "sampleWeightMs": 6.0,
+          "percentOfUpdateSamples": 0.43795620437956206
+        }
+      ],
+      "self": [
+        {
+          "name": "Grid::count_neighbors",
+          "sampleWeightMs": 455.0,
+          "percentOfUpdateSamples": 33.21167883211679
+        },
+        {
+          "name": "slice::index",
+          "sampleWeightMs": 236.0,
+          "percentOfUpdateSamples": 17.226277372262775
+        },
+        {
+          "name": "i32::rem_euclid",
+          "sampleWeightMs": 196.0,
+          "percentOfUpdateSamples": 14.306569343065693
+        },
+        {
+          "name": "Grid::get",
+          "sampleWeightMs": 149.0,
+          "percentOfUpdateSamples": 10.875912408759124
+        },
+        {
+          "name": "Grid::calc_index",
+          "sampleWeightMs": 108.0,
+          "percentOfUpdateSamples": 7.883211678832117
+        },
+        {
+          "name": "Board::update",
+          "sampleWeightMs": 68.0,
+          "percentOfUpdateSamples": 4.963503649635037
+        },
+        {
+          "name": "next_state",
+          "sampleWeightMs": 65.0,
+          "percentOfUpdateSamples": 4.744525547445256
+        },
+        {
+          "name": "RangeInclusive::next",
+          "sampleWeightMs": 58.0,
+          "percentOfUpdateSamples": 4.233576642335766
+        },
+        {
+          "name": "Grid::set",
+          "sampleWeightMs": 29.0,
+          "percentOfUpdateSamples": 2.116788321167883
+        },
+        {
+          "name": "slice::index_mut",
+          "sampleWeightMs": 6.0,
+          "percentOfUpdateSamples": 0.43795620437956206
+        }
+      ],
+      "selfBySourceLocation": [
+        {
+          "name": "wasm/src/grid.rs:41",
+          "sampleWeightMs": 455.0,
+          "percentOfUpdateSamples": 33.21167883211679
+        },
+        {
+          "name": "rust/library/core/src/slice/index.rs:238",
+          "sampleWeightMs": 236.0,
+          "percentOfUpdateSamples": 17.226277372262775
+        },
+        {
+          "name": "rust/library/core/src/num/int_macros.rs:3295",
+          "sampleWeightMs": 193.0,
+          "percentOfUpdateSamples": 14.087591240875913
+        },
+        {
+          "name": "rust/library/core/src/slice/index.rs:0",
+          "sampleWeightMs": 75.0,
+          "percentOfUpdateSamples": 5.474452554744525
+        },
+        {
+          "name": "wasm/src/grid.rs:24",
+          "sampleWeightMs": 75.0,
+          "percentOfUpdateSamples": 5.474452554744525
+        },
+        {
+          "name": "wasm/src/grid.rs:27",
+          "sampleWeightMs": 74.0,
+          "percentOfUpdateSamples": 5.401459854014599
+        },
+        {
+          "name": "wasm/src/board.rs:50",
+          "sampleWeightMs": 68.0,
+          "percentOfUpdateSamples": 4.963503649635037
+        },
+        {
+          "name": "wasm/src/board.rs:6",
+          "sampleWeightMs": 65.0,
+          "percentOfUpdateSamples": 4.744525547445256
+        },
+        {
+          "name": "rust/library/core/src/iter/range.rs:1531",
+          "sampleWeightMs": 58.0,
+          "percentOfUpdateSamples": 4.233576642335766
+        },
+        {
+          "name": "wasm/src/grid.rs:32",
+          "sampleWeightMs": 29.0,
+          "percentOfUpdateSamples": 2.116788321167883
+        },
+        {
+          "name": "wasm/src/grid.rs:0",
+          "sampleWeightMs": 20.0,
+          "percentOfUpdateSamples": 1.4598540145985401
+        },
+        {
+          "name": "wasm/src/grid.rs:22",
+          "sampleWeightMs": 13.0,
+          "percentOfUpdateSamples": 0.948905109489051
+        },
+        {
+          "name": "rust/library/core/src/slice/index.rs:245",
+          "sampleWeightMs": 6.0,
+          "percentOfUpdateSamples": 0.43795620437956206
+        },
+        {
+          "name": "rust/library/core/src/num/int_macros.rs:3294",
+          "sampleWeightMs": 3.0,
+          "percentOfUpdateSamples": 0.21897810218978103
+        }
+      ],
+      "updateSampleWeightByCoreMs": {
+        "CPU 4 (P Core)": 144.0,
+        "CPU 6 (P Core)": 335.0,
+        "CPU 8 (P Core)": 81.0,
+        "CPU 3 (P Core)": 177.0,
+        "CPU 7 (P Core)": 105.0,
+        "CPU 2 (P Core)": 272.0,
+        "CPU 5 (P Core)": 151.0,
+        "CPU 9 (P Core)": 90.0,
+        "CPU 0 (E Core)": 7.0,
+        "CPU 1 (E Core)": 8.0
+      }
+    }
+  ],
+  "pooled": {
+    "updateSampleWeightMs": 2721.0,
+    "inclusive": [
+      {
+        "name": "Board::update_many",
+        "sampleWeightMs": 2721.0,
+        "percentOfUpdateSamples": 100.0
+      },
+      {
+        "name": "Board::update",
+        "sampleWeightMs": 2721.0,
+        "percentOfUpdateSamples": 100.0
+      },
+      {
+        "name": "Grid::count_neighbors",
+        "sampleWeightMs": 2334.0,
+        "percentOfUpdateSamples": 85.77728776185226
+      },
+      {
+        "name": "Grid::get",
+        "sampleWeightMs": 1305.0,
+        "percentOfUpdateSamples": 47.960308710033075
+      },
+      {
+        "name": "Grid::calc_index",
+        "sampleWeightMs": 561.0,
+        "percentOfUpdateSamples": 20.61742006615215
+      },
+      {
+        "name": "slice::index",
+        "sampleWeightMs": 470.0,
+        "percentOfUpdateSamples": 17.27306137449467
+      },
+      {
+        "name": "i32::rem_euclid",
+        "sampleWeightMs": 348.0,
+        "percentOfUpdateSamples": 12.78941565600882
+      },
+      {
+        "name": "next_state",
+        "sampleWeightMs": 134.0,
+        "percentOfUpdateSamples": 4.9246600514516725
+      },
+      {
+        "name": "RangeInclusive::next",
+        "sampleWeightMs": 125.0,
+        "percentOfUpdateSamples": 4.593899301727306
+      },
+      {
+        "name": "Grid::set",
+        "sampleWeightMs": 76.0,
+        "percentOfUpdateSamples": 2.793090775450202
+      },
+      {
+        "name": "slice::index_mut",
+        "sampleWeightMs": 9.0,
+        "percentOfUpdateSamples": 0.33076074972436603
+      }
+    ],
+    "self": [
+      {
+        "name": "Grid::count_neighbors",
+        "sampleWeightMs": 948.0,
+        "percentOfUpdateSamples": 34.84013230429989
+      },
+      {
+        "name": "slice::index",
+        "sampleWeightMs": 470.0,
+        "percentOfUpdateSamples": 17.27306137449467
+      },
+      {
+        "name": "i32::rem_euclid",
+        "sampleWeightMs": 348.0,
+        "percentOfUpdateSamples": 12.78941565600882
+      },
+      {
+        "name": "Grid::get",
+        "sampleWeightMs": 274.0,
+        "percentOfUpdateSamples": 10.069827269386256
+      },
+      {
+        "name": "Grid::calc_index",
+        "sampleWeightMs": 213.0,
+        "percentOfUpdateSamples": 7.82800441014333
+      },
+      {
+        "name": "next_state",
+        "sampleWeightMs": 134.0,
+        "percentOfUpdateSamples": 4.9246600514516725
+      },
+      {
+        "name": "Board::update",
+        "sampleWeightMs": 133.0,
+        "percentOfUpdateSamples": 4.8879088570378535
+      },
+      {
+        "name": "RangeInclusive::next",
+        "sampleWeightMs": 125.0,
+        "percentOfUpdateSamples": 4.593899301727306
+      },
+      {
+        "name": "Grid::set",
+        "sampleWeightMs": 67.0,
+        "percentOfUpdateSamples": 2.4623300257258363
+      },
+      {
+        "name": "slice::index_mut",
+        "sampleWeightMs": 9.0,
+        "percentOfUpdateSamples": 0.33076074972436603
+      }
+    ]
+  }
+}
