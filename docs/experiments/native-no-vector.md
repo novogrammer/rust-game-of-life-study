@@ -122,17 +122,16 @@ Wasmやほかの処理へ適用しても速くなるとは限らない。
 ## 保存データと再現
 
 GitにはこのMarkdownと [集計・全24回の測定値](../profiles/native-no-vector-summary.json) を保存する。
-同一ソースの両コピー、共通テスト、ビルドフラグの照合結果、アセンブリ・LLVM IR・差分、測定ログとスクリプトはプロジェクト外へ保管した。
+同一ソースの両コピー、共通テスト、ビルドフラグの照合結果、アセンブリ・LLVM IR・差分、測定ログとスクリプトはプロジェクト内の `artifacts/` へ保管した。
 
-```text
-/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-no-vector-2026-12-31/
-```
+[ローカル成果物](../../artifacts/native-no-vector-2026-12-31/)
 
 同じ環境では次で再ビルド・検証・再計測できる。既存の依存キャッシュを `--offline` で使用する。
 結果は上書きされるため、元の結果を残す場合は保管先を複製して実行する。
 
 ```sh
-NO_VECTOR_ARTIFACT_DIR=/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-no-vector-2026-12-31
+# プロジェクトルートから実行
+NO_VECTOR_ARTIFACT_DIR="$PWD/artifacts/native-no-vector-2026-12-31"
 python3 "$NO_VECTOR_ARTIFACT_DIR/run-experiment.py" "$NO_VECTOR_ARTIFACT_DIR"
 python3 "$NO_VECTOR_ARTIFACT_DIR/analyze-codegen.py" "$NO_VECTOR_ARTIFACT_DIR"
 ```

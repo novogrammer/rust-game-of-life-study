@@ -185,11 +185,9 @@ Node.jsでは9寸法×3seedについて32世代の個別更新、その後 `set`
 
 GitにはこのMarkdownと [集計・全測定値](../profiles/native-convolution-summary.json) を保存する。
 集計JSONは採用前の実験時点のスナップショットで、測定値・ソースハッシュは変更しない。
-コピーしたソース・差分・共通の計測テスト、アセンブリ・LLVM IR・差分、ログ・再現スクリプトはプロジェクト外に保管した。
+コピーしたソース・差分・共通の計測テスト、アセンブリ・LLVM IR・差分、ログ・再現スクリプトはプロジェクト内の `artifacts/` に保管した。
 
-```text
-/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-convolution-2026-12-31/
-```
+[ローカル成果物](../../artifacts/native-convolution-2026-12-31/)
 
 生成コマンドは次の形。既存の依存キャッシュを `--offline` で使用した。
 
@@ -202,7 +200,8 @@ cargo rustc --offline --release --tests --manifest-path <copy>/Cargo.toml \
 出力は上書きされるため、元の結果を残す場合は先に保管先を複製する。
 
 ```sh
-CONV_ARTIFACT_DIR=/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-convolution-2026-12-31
+# プロジェクトルートから実行
+CONV_ARTIFACT_DIR="$PWD/artifacts/native-convolution-2026-12-31"
 python3 "$CONV_ARTIFACT_DIR/run-experiment.py" "$CONV_ARTIFACT_DIR"
 python3 "$CONV_ARTIFACT_DIR/analyze-codegen.py" "$CONV_ARTIFACT_DIR"
 ```

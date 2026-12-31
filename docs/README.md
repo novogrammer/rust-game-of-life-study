@@ -18,3 +18,7 @@
 - [不採用実験の生成コード調査](codegen-analysis.md)：条件分岐追加による性能低下と切り分け実験。
 
 合意済みの仕様と現時点の実装を記録する。提案や未決定事項は、その旨を明記する。
+
+調査用のソースコピー・計測スクリプト・生ログは、プロジェクト内の [artifacts/](../artifacts/) に保管する。
+`artifacts/` は `.gitignore` で除外し、調査結果のMarkdownと集計JSONは引き続きGitに残す。
+集計JSONの `artifact_directory` はプロジェクトルートからの相対パス。成果物自体はcloneに含まれない。

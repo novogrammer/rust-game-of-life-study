@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Local investigation artifacts
+/artifacts/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

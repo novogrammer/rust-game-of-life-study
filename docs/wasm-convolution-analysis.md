@@ -181,11 +181,9 @@ JITの最適化段階、実行条件、測定のばらつきなどは未分離�
 
 GitにはこのMarkdownと [集計JSON](profiles/wasm-convolution-summary.json) を保存する。
 ユーザーの計測値、4版の静的集計、Node全48回、参照実装との検証結果を記録した。
-コピーしたソース、生成物・WAT・LLVM IR、ログと再現スクリプトはプロジェクト外に保管する。
+コピーしたソース、生成物・WAT・LLVM IR、ログと再現スクリプトはプロジェクト内の `artifacts/` に保管する。
 
-```text
-/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/wasm-convolution-analysis-2026-12-31/
-```
+[ローカル成果物](../artifacts/wasm-convolution-analysis-2026-12-31/)
 
 主な生成手順は次の形。4版とも本体と同じ通常の最適化を通す。
 

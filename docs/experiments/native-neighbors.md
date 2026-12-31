@@ -179,11 +179,9 @@ self.get(index_x - 1, index_y - 1)
 
 GitにはこのMarkdownと [集計・全50回の測定値](../profiles/native-neighbors-summary.json) を残す。
 変種のソース・差分、共通テスト、アセンブリ・LLVM IR、ビルド・テスト出力、計測スクリプトは、
-プロジェクト外の次の場所に保管した。
+プロジェクト内の次の場所（`artifacts/` 配下）に保管した。
 
-```text
-/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-neighbors-2026-12-31/
-```
+[ローカル成果物](../../artifacts/native-neighbors-2026-12-31/)
 
 生成コードの取得は、各コピーで次の形で実行した。依存取得は行わず、既存のキャッシュを使用した。
 
@@ -196,7 +194,8 @@ cargo rustc --offline --release --tests --manifest-path <copy>/Cargo.toml \
 再計測は保管先に出力を書き直すため、元の結果を残したい場合は保管先を複製して実行する。
 
 ```sh
-NEIGHBOR_ARTIFACT_DIR=/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-neighbors-2026-12-31
+# プロジェクトルートから実行
+NEIGHBOR_ARTIFACT_DIR="$PWD/artifacts/native-neighbors-2026-12-31"
 python3 "$NEIGHBOR_ARTIFACT_DIR/run-experiment.py" "$NEIGHBOR_ARTIFACT_DIR"
 python3 "$NEIGHBOR_ARTIFACT_DIR/analyze-codegen.py" "$NEIGHBOR_ARTIFACT_DIR"
 ```

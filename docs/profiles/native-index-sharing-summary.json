@@ -1050,5 +1050,5 @@
     "digest_algorithm": "FNV-1a 64-bit outside timed region; matches previous baseline",
     "original_source_and_cargo_hashes_unchanged": true
   },
-  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-index-sharing-2026-12-31"
+  "artifact_directory": "artifacts/native-index-sharing-2026-12-31"
 }

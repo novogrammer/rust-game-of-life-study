@@ -158,11 +158,9 @@ Wasmの生成コードの比較と、行スライス版のCPUカウンターは�
 GitにはこのMarkdownと [集計・全24回の測定値](../profiles/native-row-slices-summary.json) を保存する。
 集計JSONは本体反映前の比較時点のスナップショットで、測定値・ソースハッシュは変更しない。
 コピーしたソース・差分・共通の計測テスト、アセンブリ・LLVM IR、実行ログとスクリプトは、
-プロジェクト外の次の場所に保管した。
+プロジェクト内の次の場所（`artifacts/` 配下）に保管した。
 
-```text
-/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-row-slices-2026-12-31/
-```
+[ローカル成果物](../../artifacts/native-row-slices-2026-12-31/)
 
 主な生成コマンドは次の形。既存の依存キャッシュを `--offline` で利用した。
 
@@ -175,7 +173,8 @@ cargo rustc --offline --release --tests --manifest-path <copy>/Cargo.toml \
 出力は上書きされるため、元の結果を残す場合は保管先を複製して実行する。
 
 ```sh
-ROW_SLICE_ARTIFACT_DIR=/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-row-slices-2026-12-31
+# プロジェクトルートから実行
+ROW_SLICE_ARTIFACT_DIR="$PWD/artifacts/native-row-slices-2026-12-31"
 python3 "$ROW_SLICE_ARTIFACT_DIR/run-experiment.py" "$ROW_SLICE_ARTIFACT_DIR"
 python3 "$ROW_SLICE_ARTIFACT_DIR/analyze-codegen.py" "$ROW_SLICE_ARTIFACT_DIR"
 ```

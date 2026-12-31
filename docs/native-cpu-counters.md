@@ -156,16 +156,15 @@ xcrun xctrace export --input <artifact-dir>/bottlenecks-1.trace \
 スタックサンプルの件数からミス回数を推定したものではない。
 
 GitにはこのMarkdownと集計JSONを保存する。
-XML（gzip）、集計スクリプト、テスト出力、取得オプション、ソースハッシュはプロジェクト外に保管した。
+XML（gzip）、集計スクリプト、テスト出力、取得オプション、ソースハッシュはプロジェクト内の `artifacts/` に保管した。
 
-```text
-/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-cpu-counters-2026-12-31/
-```
+[ローカル成果物](../artifacts/native-cpu-counters-2026-12-31/)
 
 同じ環境では次で集計値を再生成できる（JSONの環境情報は別途追記している）。
 
 ```sh
-COUNTER_ARTIFACT_DIR=/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-cpu-counters-2026-12-31
+# プロジェクトルートから実行
+COUNTER_ARTIFACT_DIR="$PWD/artifacts/native-cpu-counters-2026-12-31"
 python3 "$COUNTER_ARTIFACT_DIR/summarize-counters.py" "$COUNTER_ARTIFACT_DIR"
 ```
 

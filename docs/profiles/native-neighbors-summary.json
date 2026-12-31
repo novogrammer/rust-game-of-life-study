@@ -897,7 +897,7 @@
       }
     }
   },
-  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-neighbors-2026-12-31",
+  "artifact_directory": "artifacts/native-neighbors-2026-12-31",
   "normal_path_divisions": {
     "scope": "manually traced positive-dimension update path; includes read/write index arithmetic; not measured event counts",
     "baseline": {

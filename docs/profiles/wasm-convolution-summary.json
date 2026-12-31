@@ -1190,5 +1190,5 @@
     "hardware_counters": false
   },
   "conclusion_scope": "Default Wasm lacks the native multi-cell SIMD benefit; extra scratch traffic/loop overhead is a plausible browser-specific regression factor but not isolated. Node default runs improved, so browser slowdown cause remains unresolved. Explicit simd128 materially helps two-pass in Node only.",
-  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/wasm-convolution-analysis-2026-12-31"
+  "artifact_directory": "artifacts/wasm-convolution-analysis-2026-12-31"
 }

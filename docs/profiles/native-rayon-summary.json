@@ -1937,5 +1937,5 @@
     "profiler_attached": false
   },
   "production_files_unchanged": true,
-  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-rayon-2026-12-31"
+  "artifact_directory": "artifacts/native-rayon-2026-12-31"
 }

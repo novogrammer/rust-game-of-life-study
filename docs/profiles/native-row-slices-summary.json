@@ -478,5 +478,5 @@
     "new_profiling_or_hardware_counters": false,
     "wasm_or_browser_compared": false
   },
-  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-row-slices-2026-12-31"
+  "artifact_directory": "artifacts/native-row-slices-2026-12-31"
 }

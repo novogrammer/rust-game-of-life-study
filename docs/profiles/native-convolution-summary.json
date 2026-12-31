@@ -525,5 +525,5 @@
     "profiles_or_counters_remeasured": false,
     "wasm_or_browser_compared": false
   },
-  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-convolution-2026-12-31"
+  "artifact_directory": "artifacts/native-convolution-2026-12-31"
 }

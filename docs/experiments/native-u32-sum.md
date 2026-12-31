@@ -124,11 +124,9 @@ Wasm・ブラウザーの生成コードや速度、u32版のプロファイル�
 ## 保存データと再現
 
 GitにはこのMarkdownと [集計・全24回の測定値](../profiles/native-u32-sum-summary.json) を保存する。
-ソース・差分・共通の計測テスト、アセンブリ・LLVM IRと差分、実行ログ、再現スクリプトはプロジェクト外に保管した。
+ソース・差分・共通の計測テスト、アセンブリ・LLVM IRと差分、実行ログ、再現スクリプトはプロジェクト内の `artifacts/` に保管した。
 
-```text
-/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-u32-sum-2026-12-31/
-```
+[ローカル成果物](../../artifacts/native-u32-sum-2026-12-31/)
 
 各版の生成コマンドは次の形。既存の依存キャッシュを `--offline` で使用した。
 
@@ -141,7 +139,8 @@ cargo rustc --offline --release --tests --manifest-path <copy>/Cargo.toml \
 結果は上書きされるため、元の記録を残す場合は先に保管先を複製する。
 
 ```sh
-SUM_ARTIFACT_DIR=/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-u32-sum-2026-12-31
+# プロジェクトルートから実行
+SUM_ARTIFACT_DIR="$PWD/artifacts/native-u32-sum-2026-12-31"
 python3 "$SUM_ARTIFACT_DIR/run-experiment.py" "$SUM_ARTIFACT_DIR"
 python3 "$SUM_ARTIFACT_DIR/analyze-codegen.py" "$SUM_ARTIFACT_DIR"
 ```

@@ -399,7 +399,7 @@
     "hardware_counters_or_profiles_remeasured": false,
     "wasm_or_browser_compared": false
   },
-  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-no-vector-2026-12-31",
+  "artifact_directory": "artifacts/native-no-vector-2026-12-31",
   "verified_cargo_build_flags": {
     "baseline": [
       {

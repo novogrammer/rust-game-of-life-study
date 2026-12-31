@@ -212,11 +212,9 @@ x・y別の事前計算とのWasmでの速度比較、大きな盤面・ほか�
 
 GitにはこのMarkdownと [集計・全測定値](../profiles/native-index-sharing-summary.json) を保存する。
 集計JSONは採用前の実験時点のスナップショットで、取得時のソースハッシュ・測定値は変更しない。
-実験用のソース・差分・共通テスト、生成コード、測定ログ、実行スクリプトは次のプロジェクト外の場所に保管した。
+実験用のソース・差分・共通テスト、生成コード、測定ログ、実行スクリプトは次のローカル保存先（`artifacts/` 配下）に保管した。
 
-```text
-/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-index-sharing-2026-12-31/
-```
+[ローカル成果物](../../artifacts/native-index-sharing-2026-12-31/)
 
 各版の生成コマンドは次の形。既存の依存キャッシュを `--offline` で使用した。
 
@@ -229,7 +227,8 @@ cargo rustc --offline --release --tests --manifest-path <copy>/Cargo.toml \
 結果は保管先に上書きされるため、元の結果を残す場合は先に保管先を複製する。
 
 ```sh
-INDEX_ARTIFACT_DIR=/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-index-sharing-2026-12-31
+# プロジェクトルートから実行
+INDEX_ARTIFACT_DIR="$PWD/artifacts/native-index-sharing-2026-12-31"
 python3 "$INDEX_ARTIFACT_DIR/run-experiment.py" "$INDEX_ARTIFACT_DIR"
 python3 "$INDEX_ARTIFACT_DIR/analyze-codegen.py" "$INDEX_ARTIFACT_DIR"
 ```

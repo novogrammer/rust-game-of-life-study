@@ -200,7 +200,7 @@ feature導入後と今回の共通化後の速度計測・ブラウザー確認�
 ## 記録と再実行
 
 - Gitに残す集計：[native-rayon-summary.json](../profiles/native-rayon-summary.json)。環境、元ソースのハッシュ、条件、中央値・範囲、144試行の値と結果ハッシュを含む。
-- プロジェクト外の成果物：[native-rayon-2026-12-31](../../../rust-game-of-life-study-artifacts/native-rayon-2026-12-31/)。各コピーのソース・manifest・lockfile、差分、`benchmark.rs`、作成・計測スクリプト、テスト・ビルド・計測の生ログを保存。ビルド生成物の `target/` は保存していない。
+- Git管理対象外の成果物：[native-rayon-2026-12-31](../../artifacts/native-rayon-2026-12-31/)。各コピーのソース・manifest・lockfile、差分、`benchmark.rs`、作成・計測スクリプト、テスト・ビルド・計測の生ログを保存。ビルド生成物の `target/` は保存していない。
 
 保存した各コピーのディレクトリで、例えば次のように1試行を再実行できる。
 `baseline` / `row_sequential` では `LIFE_THREADS=0`、`rayon` では1・2・4・8を指定する。

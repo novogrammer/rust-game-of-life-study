@@ -168,11 +168,9 @@ SIMDへの格納・合計・取り出しの流れは残り、共通した速度�
 
 GitにはこのMarkdownと [集計JSON](profiles/native-row-slices-profile-summary.json) を保存する。
 各回の関数・ソース位置・PC領域・主なPCの分布を記録した。
-圧縮XML、集計スクリプト、逆アセンブル、ソースのスナップショットなどはプロジェクト外に保管した。
+圧縮XML、集計スクリプト、逆アセンブル、ソースのスナップショットなどはプロジェクト内の `artifacts/` に保管した。
 
-```text
-/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-profile-row-slices-2026-12-31/
-```
+[ローカル成果物](../artifacts/native-profile-row-slices-2026-12-31/)
 
 記録は次の形で5回実行した。10秒は上限で、対象プロセスの終了に合わせて記録も終了した。
 
@@ -188,7 +186,8 @@ PCの区切りは保管先の `regions.json` に保存し、このバイナリ�
 同じ環境では、次で圧縮XMLから再集計できる。GitのJSONにある環境・ソース情報は別途追記している。
 
 ```sh
-ROW_PROFILE_ARTIFACT_DIR=/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-profile-row-slices-2026-12-31
+# プロジェクトルートから実行
+ROW_PROFILE_ARTIFACT_DIR="$PWD/artifacts/native-profile-row-slices-2026-12-31"
 python3 "$ROW_PROFILE_ARTIFACT_DIR/summarize-profile.py" "$ROW_PROFILE_ARTIFACT_DIR"
 ```
 

@@ -127,7 +127,7 @@ xcrun xctrace record --template 'Time Profiler' \
 - [`board.rs`](../wasm/src/board.rs) の `next_state` と `pong` への書き込みは、近傍計算ほどサンプルが多くない。
 
 確認に使った、プロファイル対象バイナリーの逆アセンブル抜粋 `native-hot-disassembly.txt` は、
-後述のプロジェクト外のローカル保管先に保存した。
+後述の`artifacts/` 内のローカル保管先に保存した。
 ソース位置・関数名との照合用であり、命令ごとのCPUサイクルを測ったものではない。
 特に `slice::index` の約17%を「境界チェックだけで17%」「チェックを外せば17%高速化」と解釈してはいけない。
 同様に、`rem_euclid` の帰属率を整数除算命令だけの実行時間とは解釈しない。
@@ -147,18 +147,17 @@ Gitには、この調査結果のMarkdownと [関数・ソース位置別の集�
 集計JSONの `input` は、以下のローカル保管先にあるXMLのファイル名。
 
 XMLエクスポート2件、テスト出力2件、逆アセンブル抜粋、対象ソースのSHA-256、
-集計スクリプトはプロジェクト外へ移し、Gitの管理対象に含めない。
+集計スクリプトはプロジェクト内の `artifacts/` へ移し、Gitの管理対象に含めない。
 取得した環境でのローカル保管先は次のとおり。
 
-```text
-/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-profile-2026-12-31/
-```
+[ローカル成果物](../artifacts/native-profile-2026-12-31/)
 
 この保管先は取得した環境固有で、リポジトリをcloneしても付属しない。
 その環境では次のコマンドで再集計できる。別の場所に保管した場合は、変数のパスを置き換える。
 
 ```sh
-PROFILE_ARTIFACT_DIR=/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-profile-2026-12-31
+# プロジェクトルートから実行
+PROFILE_ARTIFACT_DIR="$PWD/artifacts/native-profile-2026-12-31"
 python3 "$PROFILE_ARTIFACT_DIR/summarize-native-profile.py" \
   "$PROFILE_ARTIFACT_DIR/native-run-1.xml.gz" "$PROFILE_ARTIFACT_DIR/native-run-2.xml.gz"
 ```

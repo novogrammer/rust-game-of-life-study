@@ -159,11 +159,9 @@ cargo test --offline --release --no-run --manifest-path wasm/Cargo.toml --messag
 
 GitにはこのMarkdownと [集計JSON](profiles/native-shared-summary.json) を残す。
 関数・ソース位置・PC領域別の集計と、各回の主なPCを保存している。
-生データ、集計スクリプト、逆アセンブル、ソースのスナップショットなどはプロジェクト外の次の場所に保管した。
+生データ、集計スクリプト、逆アセンブル、ソースのスナップショットなどはプロジェクト内の次の場所（`artifacts/` 配下）に保管した。
 
-```text
-/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-profile-shared-2026-12-31/
-```
+[ローカル成果物](../artifacts/native-profile-shared-2026-12-31/)
 
 取得コマンドは次の形を3回実行した。10秒は記録の上限であり、対象プロセスの終了に合わせて記録も終わった。
 
@@ -179,7 +177,8 @@ xcrun xctrace record --template 'Time Profiler' \
 GitのJSONにある環境・ソース情報は別途追記している。
 
 ```sh
-SHARED_PROFILE_ARTIFACT_DIR=/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-profile-shared-2026-12-31
+# プロジェクトルートから実行
+SHARED_PROFILE_ARTIFACT_DIR="$PWD/artifacts/native-profile-shared-2026-12-31"
 python3 "$SHARED_PROFILE_ARTIFACT_DIR/summarize-shared-profile.py" "$SHARED_PROFILE_ARTIFACT_DIR"
 ```
 
