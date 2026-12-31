@@ -3,7 +3,7 @@
 ## 対象範囲
 
 Rustでライフゲームの盤面と世代更新を実装し、Wasm経由でTypeScriptから操作する。
-現時点では、コンソールへの盤面表示と更新処理の計測を行う。
+比較用のJavaScript版も用意し、現時点ではコンソールへの盤面表示と両実装の更新処理の計測を行う。
 
 ## 盤面とセル
 
@@ -54,7 +54,10 @@ Rustでライフゲームの盤面と世代更新を実装し、Wasm経由でTyp
 | [`wasm/src/lib.rs`](../wasm/src/lib.rs) | モジュール宣言と `Board` の再公開 |
 | [`wasm/src/grid.rs`](../wasm/src/grid.rs) | セルの保持、座標変換、読み書き、近傍の生存数の計算 |
 | [`wasm/src/board.rs`](../wasm/src/board.rs) | 盤面の管理、更新ルール、世代更新、JS向けAPI |
-| [`src/main.ts`](../src/main.ts) | Wasm初期化、グライダー配置、コンソール表示、計測 |
+| [`src/main.ts`](../src/main.ts) | Wasm初期化、グライダー配置、コンソール表示、比較計測の実行 |
+| [`src/board.ts`](../src/board.ts) | 両実装が共通で提供する操作の `Board` インターフェース |
+| [`src/js-board.ts`](../src/js-board.ts) | JavaScript版の盤面と更新処理 |
+| [`src/benchmark.ts`](../src/benchmark.ts) | 両実装に共通の計測処理 |
 
 `Board` は2つの `Grid` を保持する。
 
@@ -67,6 +70,24 @@ Rustでライフゲームの盤面と世代更新を実装し、Wasm経由でTyp
 `next_state(current_state, neighbor_count)` は `board.rs` 内の非公開関数とし、
 現在の状態と生存数から次の状態だけを返す。
 テストは `Grid`・`Board` それぞれの実装ファイルに置く。
+
+## JavaScript版
+
+`src/board.ts` の `Board` インターフェースで両実装の共通操作を定義する。
+初期配置、表示、計測の関数はこの型を受け取る。
+`JsBoard` は `implements Board` で明示的に実装する。
+Wasm版は生成コードを変更せず、同じメソッドを持つことでこのインターフェースを満たす。
+`main.ts` ではWasm版のクラスを `WasmBoard` として読み込み、共通の型名と区別する。
+Wasm版固有の `free()` は共通インターフェースに含めない。
+
+`JsBoard` は比較用の実装で、`width()`・`height()`・`get()`・`set()`・`update()`・`dump()` を持つ。
+セルは2枚の `Uint8Array` に保持し、Rust版と同じ走査順序、周囲8方向の計算、更新ルールで全セルを更新する。
+計算終了後に配列を交換する。`dump()` はコピーを返す。
+
+座標は整数、セル値は0・1を使用して比較する。
+JavaScriptの `%` が負の余りを返した場合は幅・高さを加え、Rust版の `rem_euclid` と同じ座標に折り返す。
+幅・高さは1以上かつ `i32::MAX` 以下の整数とし、不正な場合は `RangeError` を投げる。
+`JsBoard` のメモリはJavaScriptのGCが管理するため、`free()` は持たない。
 
 ## 現時点の注意点と未決定事項
 

@@ -1,10 +1,13 @@
 import './style.scss'
 
-import init, { Board } from '../wasm/pkg/wasm.js';
+import init, { Board as WasmBoard } from '../wasm/pkg/wasm.js';
+import type { Board } from './board';
+import { benchmark } from './benchmark';
+import { JsBoard } from './js-board';
 
 await init();
 
-const board = new Board(8, 8);
+const board = new WasmBoard(8, 8);
 
 function logValues(board: Board) {
   const width = board.width();
@@ -16,34 +19,12 @@ function logValues(board: Board) {
     ).join("\n")
   );
 }
-function setupGlider(board:Board){
+function setupGlider(board: Board){
   board.set(1,0,1);
   board.set(2,1,1);
   board.set(0,2,1);
   board.set(1,2,1);
   board.set(2,2,1);
-}
-
-function benchmark(board: Board, iterations: number) {
-  for (let i = 0; i < 100; i++) {
-    board.update();
-  }
-
-  const start = performance.now();
-
-  for (let i = 0; i < iterations; i++) {
-    board.update();
-  }
-
-  const elapsed = performance.now() - start;
-
-  console.log({
-    width: board.width(),
-    height: board.height(),
-    iterations,
-    totalMs: elapsed,
-    msPerUpdate: elapsed / iterations,
-  });
 }
 
 logValues(board);
@@ -54,11 +35,32 @@ logValues(board);
 board.update();
 logValues(board);
 
-const benchmarkBoard = new Board(128, 128);
+const width = 128;
+const height = 128;
+const iterations = 100_000;
+const wasmBoard = new WasmBoard(width, height);
 try {
-  setupGlider(benchmarkBoard);
-  benchmark(benchmarkBoard, 100_000);
+  const jsBoard = new JsBoard(width, height);
+  setupGlider(wasmBoard);
+  setupGlider(jsBoard);
+
+  const wasmResult = benchmark(wasmBoard, iterations);
+  const jsResult = benchmark(jsBoard, iterations);
+
+  const wasmValues = wasmBoard.dump();
+  const jsValues = jsBoard.dump();
+  if (
+    wasmValues.length !== jsValues.length ||
+    !wasmValues.every((value, index) => value === jsValues[index])
+  ) {
+    throw new Error('Rust/Wasm and JavaScript boards do not match');
+  }
+
+  console.table([
+    { implementation: 'Rust/Wasm', ...wasmResult },
+    { implementation: 'JavaScript', ...jsResult },
+  ]);
 } finally {
-  benchmarkBoard.free();
+  wasmBoard.free();
 }
 
