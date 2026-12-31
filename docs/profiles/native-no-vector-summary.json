@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "status": "temporary-copy experiment only; not adopted",
+  "source_commit": "266279f918caecb0e7662a411d46947500fe5775",
+  "source_sha256": {
+    "wasm/Cargo.toml": "441d95741d52aaa1b309ce20bf9967828fe0e409273311db038e968cce9685c3",
+    "wasm/Cargo.lock": "8aa3f149e217fd82aebdd88f025ac5145cba0647e0bce22bf9cace6604dc1a06",
+    "wasm/src/lib.rs": "5392941fd24d838fbac09076cf2ff739d8659ab763cb59faf7d399ffa4d13518",
+    "wasm/src/board.rs": "dafb40dd961b4cc7604432c140a61e189ea54c3ee75d14ba6e32b2f5b003ba89",
+    "wasm/src/grid.rs": "5579933346e102d87b5405c49f710ef58b641bac06d668a8047bf33514bde14e"
+  },
+  "environment": {
+    "date_local": "2026-12-31T16:33:43.366657+09:00",
+    "cpu": "Apple M1 Pro",
+    "os": "macOS 27.3.1 (26C91)",
+    "rustc": "1.101.0",
+    "llvm": "23.1.8",
+    "target": "aarch64-apple-darwin",
+    "profile": "release",
+    "profiler_attached": false
+  },
+  "build_settings": {
+    "baseline": {
+      "RUSTFLAGS": null
+    },
+    "no_vector": {
+      "RUSTFLAGS": "-C no-vectorize-loops -C no-vectorize-slp"
+    },
+    "scope": "RUSTFLAGS applies to the temporary copy including rebuilt dependencies; not a function-only switch"
+  },
+  "conditions": {
+    "width": 128,
+    "height": 128,
+    "warmup_updates": 100,
+    "timed_updates": 10000,
+    "repeats_per_workload_and_variant": 6,
+    "workloads": {
+      "glider": "[(1,0),(2,1),(0,2),(1,2),(2,2)]",
+      "random": "xorshift64 seed 0x123456789abcdef; high bit after each step, row-major"
+    },
+    "execution": "fresh process and board per sample; sequential; alternate AB/BA and workload order",
+    "variant_sources_identical": true
+  },
+  "timing_summary": {
+    "glider": {
+      "baseline": {
+        "median_ms": 328.9253125,
+        "min_ms": 326.312541,
+        "max_ms": 337.806083,
+        "all_ms": [
+          326.312541,
+          329.646875,
+          330.744916,
+          328.20375,
+          327.497334,
+          337.806083
+        ]
+      },
+      "no_vector": {
+        "median_ms": 318.1490625,
+        "min_ms": 313.489625,
+        "max_ms": 327.547666,
+        "all_ms": [
+          313.489625,
+          317.208042,
+          320.499958,
+          314.558042,
+          319.090083,
+          327.547666
+        ]
+      },
+      "comparison": {
+        "time_reduction_pct": 3.276199669187818,
+        "speedup": 1.0338717012563883
+      }
+    },
+    "random": {
+      "baseline": {
+        "median_ms": 446.165375,
+        "min_ms": 444.536792,
+        "max_ms": 474.980667,
+        "all_ms": [
+          444.760458,
+          449.861959,
+          447.222541,
+          445.108209,
+          474.980667,
+          444.536792
+        ]
+      },
+      "no_vector": {
+        "median_ms": 400.32035399999995,
+        "min_ms": 394.085333,
+        "max_ms": 404.179792,
+        "all_ms": [
+          398.821333,
+          394.951875,
+          402.312875,
+          404.179792,
+          401.819375,
+          394.085333
+        ]
+      },
+      "comparison": {
+        "time_reduction_pct": 10.275342635003904,
+        "speedup": 1.1145208344814763
+      }
+    }
+  },
+  "measurements": [
+    {
+      "round": 1,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 326.312541,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 1,
+      "workload": "glider",
+      "variant": "no_vector",
+      "order": 2,
+      "total_ms": 313.489625,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 1,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 444.760458,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 1,
+      "workload": "random",
+      "variant": "no_vector",
+      "order": 2,
+      "total_ms": 398.821333,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 2,
+      "workload": "random",
+      "variant": "no_vector",
+      "order": 1,
+      "total_ms": 394.951875,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 2,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 449.861959,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 2,
+      "workload": "glider",
+      "variant": "no_vector",
+      "order": 1,
+      "total_ms": 317.208042,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 2,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 329.646875,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 3,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 330.744916,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 3,
+      "workload": "glider",
+      "variant": "no_vector",
+      "order": 2,
+      "total_ms": 320.499958,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 3,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 447.222541,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 3,
+      "workload": "random",
+      "variant": "no_vector",
+      "order": 2,
+      "total_ms": 402.312875,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 4,
+      "workload": "random",
+      "variant": "no_vector",
+      "order": 1,
+      "total_ms": 404.179792,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 4,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 445.108209,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 4,
+      "workload": "glider",
+      "variant": "no_vector",
+      "order": 1,
+      "total_ms": 314.558042,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 4,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 328.20375,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 5,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 327.497334,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 5,
+      "workload": "glider",
+      "variant": "no_vector",
+      "order": 2,
+      "total_ms": 319.090083,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 5,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 474.980667,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 5,
+      "workload": "random",
+      "variant": "no_vector",
+      "order": 2,
+      "total_ms": 401.819375,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 6,
+      "workload": "random",
+      "variant": "no_vector",
+      "order": 1,
+      "total_ms": 394.085333,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 6,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 444.536792,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 6,
+      "workload": "glider",
+      "variant": "no_vector",
+      "order": 1,
+      "total_ms": 327.547666,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 6,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 337.806083,
+      "digest": "6f9d9f4435a690fa"
+    }
+  ],
+  "codegen": {
+    "baseline": {
+      "static_instruction_count_including_cold_paths": 171,
+      "instruction_histogram": {
+        "stp": 9,
+        "add": 34,
+        "ldr": 5,
+        "cmp": 18,
+        "b.le": 2,
+        "ldp": 10,
+        "cneg": 1,
+        "mov": 20,
+        "neg": 1,
+        "b": 5,
+        "b.eq": 3,
+        "sub": 5,
+        "sdiv": 3,
+        "msub": 3,
+        "and": 3,
+        "sxtw": 3,
+        "mul": 5,
+        "csinc": 2,
+        "adds": 2,
+        "b.hs": 3,
+        "b.hi": 8,
+        "ldurb": 1,
+        "sturb": 1,
+        "cmn": 1,
+        "csel": 1,
+        "ld1.b": 7,
+        "addv.8b": 1,
+        "fmov": 1,
+        "b.ne": 2,
+        "ret": 1,
+        "adrp": 5,
+        "bl": 5
+      },
+      "non_panic_calls": [],
+      "ir_i8_vector_insertions": 8,
+      "ir_i8_vector_reduce_calls": 1
+    },
+    "no_vector": {
+      "static_instruction_count_including_cold_paths": 166,
+      "instruction_histogram": {
+        "stp": 7,
+        "add": 36,
+        "ldr": 4,
+        "cmp": 18,
+        "b.le": 2,
+        "ldp": 8,
+        "cneg": 1,
+        "mov": 20,
+        "neg": 1,
+        "b": 5,
+        "b.eq": 3,
+        "sub": 3,
+        "sdiv": 3,
+        "msub": 3,
+        "and": 4,
+        "sxtw": 3,
+        "mul": 5,
+        "csinc": 2,
+        "adds": 2,
+        "b.hs": 3,
+        "b.hi": 8,
+        "ldurb": 3,
+        "sturb": 1,
+        "cmn": 1,
+        "ldrb": 6,
+        "csel": 1,
+        "b.ne": 2,
+        "ret": 1,
+        "adrp": 5,
+        "bl": 5
+      },
+      "non_panic_calls": [],
+      "ir_i8_vector_insertions": 0,
+      "ir_i8_vector_reduce_calls": 0
+    },
+    "comparison": {
+      "full_assembly_text_equal": false,
+      "instruction_opcode_sequence_equal": false,
+      "instruction_histograms_equal": false,
+      "both_retain_simd_reduction_and_fmov": false
+    }
+  },
+  "verification": {
+    "debug_tests_each": "19 passed, 0 failed, 2 ignored",
+    "release_tests_each": "19 passed, 0 failed, 2 ignored",
+    "reference_coverage": "666 small initial patterns x 12 generations; 4 larger shapes x 3 seeds x 32 generations",
+    "benchmark_tests": "24 passed, 0 failed",
+    "glider_digest": "6f9d9f4435a690fa",
+    "random_digest": "2cbbb72c6763189c",
+    "digest_algorithm": "FNV-1a 64-bit outside timed region; matches prior baseline",
+    "original_source_and_cargo_hashes_unchanged": true,
+    "hardware_counters_or_profiles_remeasured": false,
+    "wasm_or_browser_compared": false
+  },
+  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-no-vector-2026-12-31",
+  "verified_cargo_build_flags": {
+    "baseline": [
+      {
+        "file": "target/release/build/wasm/4626cefe48aedf27/fingerprint/test-lib-wasm.json",
+        "rustflags": []
+      }
+    ],
+    "no_vector": [
+      {
+        "file": "target/release/build/wasm/91224cf7c4f21c39/fingerprint/test-lib-wasm.json",
+        "rustflags": [
+          "-C",
+          "no-vectorize-loops",
+          "-C",
+          "no-vectorize-slp"
+        ]
+      }
+    ]
+  }
+}

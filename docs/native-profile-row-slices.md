@@ -152,6 +152,8 @@ cargo test --offline --release --no-run --manifest-path wasm/Cargo.toml --messag
 
 後続の [u32加算の比較](experiments/native-u32-sum.md) では、一時コピーで加算型を広げたが、
 SIMDへの格納・合計・取り出しの流れは残り、共通した速度改善は得られなかった。本体には取り込んでいない。
+さらに [自動ベクトル化無効の比較](experiments/native-no-vector.md) では、スカラー加算へ変わったことを確認し、
+今回のネイティブ条件で約3〜10%の時間短縮があった。本体の設定は変更していない。
 
 ## 限界と保存データ
 
