@@ -2,9 +2,10 @@
 
 - [現在の仕様](spec.md)：盤面、更新ルール、公開APIと内部構造。
 - [計測方法と基準値](benchmark.md)：採用実装の計測条件・参考値とビルド方法。
-- [Rustネイティブの実行時プロファイル](native-profile.md)：Time Profilerで取得した負荷の分布、重い箇所、集計データ。
-- [RustネイティブのCPUカウンター](native-cpu-counters.md)：命令帯域の内訳、分岐予測ミス、L1データキャッシュ・TLBミス。
+- [変更前のRustネイティブの実行時プロファイル](native-profile.md)：Time Profilerで取得した負荷の分布、重い箇所、集計データ。
+- [変更前のRustネイティブのCPUカウンター](native-cpu-counters.md)：命令帯域の内訳、分岐予測ミス、L1データキャッシュ・TLBミス。
 - [一時コピーでの近傍計算の改善比較](experiments/native-neighbors.md)：ループ展開・座標計算の共有・インライン化のネイティブ比較。未採用。
+- [添字共有・事前計算の比較と採用判断](experiments/native-index-sharing.md)：速度・追加メモリ・生成時の費用を比較し、可読性も考慮してupdate内の共有を採用。
 - [不採用実験：条件分岐による剰余回避](experiments/conditional-index.md)：失敗したチューニングの仮説・計測結果・復元判断。
 - [不採用実験の生成コード調査](codegen-analysis.md)：条件分岐追加による性能低下と切り分け実験。
 

@@ -31,6 +31,8 @@ impl Grid{
         let index = self.calc_index(index_x,index_y);
         self.buffer[index]=value;
     }
+    // 世代更新の正しさを照合するための参照実装。
+    #[cfg(test)]
     pub(crate) fn count_neighbors(&self,index_x:i32,index_y:i32) -> u8{
         let mut count:u8=0;
         for dy in -1..=1 {

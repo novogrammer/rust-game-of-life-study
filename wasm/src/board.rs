@@ -45,12 +45,32 @@ impl Board {
         self.ping.buffer.clone()
     }
     pub fn update(&mut self) {
-        for index_y in 0..(self.height as i32) {
-            for index_x in 0..(self.width as i32) {
-                let neighbor_count=self.ping.count_neighbors(index_x, index_y);
-                let current_state = self.ping.get(index_x,index_y);
-                let next_state = next_state(current_state, neighbor_count);
-                self.pong.set(index_x,index_y,next_state);
+        let width = self.width as usize;
+        let height = self.height as usize;
+        let source = &self.ping.buffer;
+        let target = &mut self.pong.buffer;
+
+        for y in 0..height as i32 {
+            let top_row_start = (y - 1).rem_euclid(height as i32) as usize * width;
+            let current_row_start = y as usize * width;
+            let bottom_row_start = (y + 1).rem_euclid(height as i32) as usize * width;
+
+            for x in 0..width as i32 {
+                let left = (x - 1).rem_euclid(width as i32) as usize;
+                let right = (x + 1).rem_euclid(width as i32) as usize;
+                let x = x as usize;
+                let neighbor_count = source[top_row_start + left]
+                    + source[top_row_start + x]
+                    + source[top_row_start + right]
+                    + source[current_row_start + left]
+                    + source[current_row_start + right]
+                    + source[bottom_row_start + left]
+                    + source[bottom_row_start + x]
+                    + source[bottom_row_start + right];
+
+                let index = current_row_start + x;
+                let current_state = source[index];
+                target[index] = next_state(current_state, neighbor_count);
             }
         }
         self.swap();
@@ -185,6 +205,62 @@ mod tests {
 
             assert_eq!(batched.ping.buffer, repeated.ping.buffer, "iterations: {iterations}");
             assert_eq!(batched.pong.buffer, repeated.pong.buffer, "iterations: {iterations}");
+        }
+    }
+
+    fn reference_update(grid: &Grid) -> Vec<u8> {
+        let mut values = Vec::with_capacity(grid.buffer.len());
+        for y in 0..grid.height as i32 {
+            for x in 0..grid.width as i32 {
+                values.push(next_state(grid.get(x, y), grid.count_neighbors(x, y)));
+            }
+        }
+        values
+    }
+
+    #[test]
+    fn update_matches_reference_for_small_grids() {
+        for (width, height) in [(1, 1), (1, 2), (2, 1), (2, 2), (3, 2), (2, 3), (3, 3)] {
+            for pattern in 0..(1u64 << (width * height)) {
+                let mut board = Board::new(width, height);
+                for (index, value) in board.ping.buffer.iter_mut().enumerate() {
+                    *value = ((pattern >> index) & 1) as u8;
+                }
+
+                for generation in 1..=12 {
+                    let expected = reference_update(&board.ping);
+                    board.update();
+                    assert_eq!(
+                        board.ping.buffer, expected,
+                        "{width}x{height}, pattern: {pattern}, generation: {generation}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn update_matches_reference_for_rectangular_grids() {
+        for (width, height) in [(5, 7), (31, 17), (127, 129), (128, 128)] {
+            for seed in [1, 42, 0x123456789abcdefu64] {
+                let mut board = Board::new(width, height);
+                let mut state = seed;
+                for value in &mut board.ping.buffer {
+                    state ^= state << 13;
+                    state ^= state >> 7;
+                    state ^= state << 17;
+                    *value = (state >> 63) as u8;
+                }
+
+                for generation in 1..=32 {
+                    let expected = reference_update(&board.ping);
+                    board.update();
+                    assert_eq!(
+                        board.ping.buffer, expected,
+                        "{width}x{height}, seed: {seed}, generation: {generation}"
+                    );
+                }
+            }
         }
     }
 

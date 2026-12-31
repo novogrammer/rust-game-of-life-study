@@ -1,5 +1,8 @@
 # RustネイティブのCPUカウンター調査
 
+この文書は、update内での添字共有を導入する前の実装の調査記録。
+現在の更新方式は [仕様](spec.md)、採用判断は [比較実験](experiments/native-index-sharing.md) を参照する。
+
 ## 結論
 
 現在の `rem_euclid` 版をInstrumentsの **CPU Counters** で実行し、
