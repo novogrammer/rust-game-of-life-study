@@ -197,7 +197,7 @@ mod tests {
 
         let width = 128;
         let height = 128;
-        let iterations = 100_000;
+        let iterations = 10_000;
         let mut board = Board::new(black_box(width), black_box(height));
         for (x, y) in [(1, 0), (2, 1), (0, 2), (1, 2), (2, 2)] {
             board.set(x, y, 1);

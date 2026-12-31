@@ -38,7 +38,7 @@ logValues(board);
 function runBenchmarks() {
   const width = 128;
   const height = 128;
-  const iterations = 100_000;
+  const iterations = 10_000;
   const wasmBoard = new WasmBoard(width, height);
   try {
     const wasmBatchBoard = new WasmBoard(width, height);
