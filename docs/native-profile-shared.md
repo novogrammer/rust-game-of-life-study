@@ -1,7 +1,7 @@
 # 添字共有後のRustネイティブの実行時プロファイル
 
 この文書は行スライス導入前の添字共有版の記録。
-その後の [行スライス化の比較・採用](experiments/native-row-slices.md) を経た現行版のプロファイルは未取得。
+その後の [行スライス化の比較・採用](experiments/native-row-slices.md) を経た現行版は、[行スライス化後のプロファイル](native-profile-row-slices.md) に記録する。
 
 ## 結果
 

@@ -166,7 +166,8 @@ Rust版はyループで上・中央・下の行の先頭位置を、xループ�
 
 [Time Profiler](native-profile.md) と [CPUカウンター調査](native-cpu-counters.md) は、この共有を導入する前の実装の記録。
 行スライス導入前の共有版は [Time Profiler調査](native-profile-shared.md) で再計測した。
-行スライス版のプロファイル・CPUカウンターと、WasmのCPUカウンターによる調査は未実施。
+行スライス版は [導入後のTime Profiler調査](native-profile-row-slices.md) で再計測した。
+行スライス版のCPUカウンターと、WasmのCPUカウンターによる調査は未実施。
 
 ## リリースビルド
 
