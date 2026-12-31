@@ -1,0 +1,1194 @@
+{
+  "schema_version": 1,
+  "status": "investigation only; production source/config/artifacts unchanged; simd128 builds are diagnostic only",
+  "source_commit": "643a4dc82e7818d3152c5c6eb6c93db9afe24a47",
+  "source_sha256": {
+    "wasm/Cargo.toml": "441d95741d52aaa1b309ce20bf9967828fe0e409273311db038e968cce9685c3",
+    "wasm/Cargo.lock": "8aa3f149e217fd82aebdd88f025ac5145cba0647e0bce22bf9cace6604dc1a06",
+    "package.json": "5608a38de703d7b05254468afd22713b3308c0a3f804d274af4a3fd0a7fd9b1d",
+    "package-lock.json": "60c00f09ed3063fc02cb59309a7d9cbc253762f3e46870c87fe24cf3b2cddcbe",
+    "wasm/src/lib.rs": "5392941fd24d838fbac09076cf2ff739d8659ab763cb59faf7d399ffa4d13518",
+    "wasm/src/board.rs": "72d666602c9555b1a5dd64d9f6bd4b82b47be787c0addb669bb0b849df9f606d",
+    "wasm/src/grid.rs": "5579933346e102d87b5405c49f710ef58b641bac06d668a8047bf33514bde14e",
+    "wasm/pkg/wasm_bg.wasm": "d2962718d2116c92ae83ec786b9abed4505dec609bdaeb27f8fd7e7b16aee4db",
+    "wasm/pkg/wasm.js": "7fee8f7d8a4989e1618b682a82433ad0e30501fe23c11c429f1f3a2e1171ca6a"
+  },
+  "environment": {
+    "date_local": "2026-12-31T17:12:38.626063+09:00",
+    "cpu": "Apple M1 Pro",
+    "os": "macOS 27.3.1 (26C91)",
+    "rustc": "1.101.0",
+    "llvm": "23.1.8",
+    "wasm_bindgen": "0.2.131",
+    "wasm_opt": "130",
+    "node": "v22.24.0",
+    "target": "wasm32-unknown-unknown",
+    "default_target_cfg": [
+      "debug_assertions",
+      "panic=\"abort\"",
+      "target_abi=\"\"",
+      "target_arch=\"wasm32\"",
+      "target_endian=\"little\"",
+      "target_env=\"\"",
+      "target_family=\"wasm\"",
+      "target_feature=\"bulk-memory\"",
+      "target_feature=\"multivalue\"",
+      "target_feature=\"mutable-globals\"",
+      "target_feature=\"nontrapping-fptoint\"",
+      "target_feature=\"reference-types\"",
+      "target_feature=\"sign-ext\"",
+      "target_has_atomic=\"16\"",
+      "target_has_atomic=\"32\"",
+      "target_has_atomic=\"64\"",
+      "target_has_atomic=\"8\"",
+      "target_has_atomic=\"ptr\"",
+      "target_has_atomic_primitive_alignment=\"16\"",
+      "target_has_atomic_primitive_alignment=\"32\"",
+      "target_has_atomic_primitive_alignment=\"64\"",
+      "target_has_atomic_primitive_alignment=\"8\"",
+      "target_has_atomic_primitive_alignment=\"ptr\"",
+      "target_os=\"unknown\"",
+      "target_pointer_width=\"32\"",
+      "target_vendor=\"unknown\""
+    ]
+  },
+  "build_conditions": {
+    "standard": "project wasm-pack 0.15.2 build COPY --target web --release, existing tool caches, offline cargo",
+    "diagnostic_simd_rustflags": "-C target-feature=+simd128",
+    "ir": "cargo rustc --offline --release --target wasm32-unknown-unknown --lib -- --emit=asm,llvm-ir (same sources/flags); final measurement binaries regenerated with normal wasm-pack pipeline"
+  },
+  "browser_shared_results": {
+    "source": "user-provided console.table, one run per implementation",
+    "width": 128,
+    "height": 128,
+    "warmup_updates": 100,
+    "timed_updates": 10000,
+    "initial_state": "glider",
+    "browser_and_device": "not recorded",
+    "measurements": [
+      {
+        "implementation": "Rust/Wasm (JS loop)",
+        "totalMs": 736.5,
+        "msPerUpdate": 0.07365
+      },
+      {
+        "implementation": "Rust/Wasm (Rust loop)",
+        "totalMs": 725.8000000119209,
+        "msPerUpdate": 0.0725800000011921
+      },
+      {
+        "implementation": "JavaScript (JS loop)",
+        "totalMs": 4939.800000011921,
+        "msPerUpdate": 0.4939800000011921
+      }
+    ],
+    "previous_row_slices_total_ms": [
+      655.2999999821186,
+      655.8000000119209,
+      4973.800000011921
+    ]
+  },
+  "codegen": {
+    "row_default": {
+      "wasm_bytes": 18569,
+      "export_functions": {
+        "board_update": "$18",
+        "board_update_many": "$15"
+      },
+      "internal_update_function": "$1",
+      "internal_update_op_histogram": {
+        "func": 1,
+        "param": 1,
+        "local": 20,
+        "block": 10,
+        "if": 3,
+        "i32.le_s": 2,
+        "local.tee": 23,
+        "i32.load": 12,
+        "local.get": 147,
+        "i32.const": 33,
+        "then": 3,
+        "local.set": 28,
+        "br": 5,
+        "i32.sub": 6,
+        "loop": 3,
+        "br_if": 11,
+        "i32.or": 6,
+        "i32.lt_u": 7,
+        "i32.add": 43,
+        "i32.mul": 5,
+        "i32.and": 4,
+        "i32.shr_s": 4,
+        "i32.rem_s": 3,
+        "i32.gt_u": 7,
+        "i32.eqz": 2,
+        "i32.eq": 2,
+        "select": 3,
+        "i32.ne": 3,
+        "i32.xor": 1,
+        "i32.ge_u": 1,
+        "i32.load8_u": 9,
+        "br_table": 1,
+        "i32.store8": 1,
+        "i32.store": 6,
+        "i64.load": 2,
+        "i64.store": 2,
+        "return": 1,
+        "call": 5,
+        "unreachable": 5
+      },
+      "internal_update_static_ops": 431,
+      "internal_update_static_loops": 3,
+      "internal_update_has_simd": false,
+      "ir_vector_types": [],
+      "update_calls": {
+        "$8": 4,
+        "$22": 1
+      },
+      "target_features": [
+        "--enable-mutable-globals",
+        "--enable-nontrapping-float-to-int",
+        "--enable-bulk-memory",
+        "--enable-sign-ext",
+        "--enable-reference-types",
+        "--enable-multivalue",
+        "--enable-bulk-memory-opt",
+        "--enable-call-indirect-overlong"
+      ]
+    },
+    "two_default": {
+      "wasm_bytes": 18966,
+      "export_functions": {
+        "board_update": "$18",
+        "board_update_many": "$15"
+      },
+      "internal_update_function": "$1",
+      "internal_update_op_histogram": {
+        "func": 1,
+        "param": 1,
+        "local": 21,
+        "block": 17,
+        "if": 4,
+        "i32.gt_s": 3,
+        "local.tee": 29,
+        "i32.load": 14,
+        "local.get": 201,
+        "i32.const": 42,
+        "then": 4,
+        "local.set": 53,
+        "br_if": 20,
+        "loop": 6,
+        "i32.eqz": 3,
+        "i32.and": 5,
+        "i32.le_u": 2,
+        "i32.add": 40,
+        "br": 9,
+        "i32.gt_u": 13,
+        "i32.sub": 10,
+        "i32.xor": 1,
+        "i32.shr_s": 4,
+        "i32.or": 7,
+        "i32.lt_u": 7,
+        "i32.mul": 6,
+        "i32.ge_u": 1,
+        "i32.rem_s": 3,
+        "i32.store8": 2,
+        "i32.load8_u": 7,
+        "select": 3,
+        "i32.ne": 4,
+        "i32.eq": 2,
+        "call": 8,
+        "unreachable": 8,
+        "br_table": 1,
+        "i32.store": 6,
+        "i64.load": 2,
+        "i64.store": 2,
+        "return": 1
+      },
+      "internal_update_static_ops": 573,
+      "internal_update_static_loops": 6,
+      "internal_update_has_simd": false,
+      "ir_vector_types": [],
+      "update_calls": {
+        "$9": 7,
+        "$22": 1
+      },
+      "target_features": [
+        "--enable-mutable-globals",
+        "--enable-nontrapping-float-to-int",
+        "--enable-bulk-memory",
+        "--enable-sign-ext",
+        "--enable-reference-types",
+        "--enable-multivalue",
+        "--enable-bulk-memory-opt",
+        "--enable-call-indirect-overlong"
+      ]
+    },
+    "row_simd": {
+      "wasm_bytes": 18578,
+      "export_functions": {
+        "board_update": "$18",
+        "board_update_many": "$15"
+      },
+      "internal_update_function": "$1",
+      "internal_update_op_histogram": {
+        "func": 1,
+        "param": 1,
+        "local": 20,
+        "block": 10,
+        "if": 3,
+        "i32.le_s": 2,
+        "local.tee": 23,
+        "i32.load": 12,
+        "local.get": 147,
+        "i32.const": 33,
+        "then": 3,
+        "local.set": 28,
+        "br": 5,
+        "i32.sub": 6,
+        "loop": 3,
+        "br_if": 11,
+        "i32.or": 6,
+        "i32.lt_u": 7,
+        "i32.add": 43,
+        "i32.mul": 5,
+        "i32.and": 4,
+        "i32.shr_s": 4,
+        "i32.rem_s": 3,
+        "i32.gt_u": 7,
+        "i32.eqz": 2,
+        "i32.eq": 2,
+        "select": 3,
+        "i32.ne": 3,
+        "i32.xor": 1,
+        "i32.ge_u": 1,
+        "i32.load8_u": 9,
+        "br_table": 1,
+        "i32.store8": 1,
+        "i32.store": 6,
+        "i64.load": 2,
+        "i64.store": 2,
+        "return": 1,
+        "call": 5,
+        "unreachable": 5
+      },
+      "internal_update_static_ops": 431,
+      "internal_update_static_loops": 3,
+      "internal_update_has_simd": false,
+      "ir_vector_types": [],
+      "update_calls": {
+        "$8": 4,
+        "$22": 1
+      },
+      "target_features": [
+        "--enable-mutable-globals",
+        "--enable-nontrapping-float-to-int",
+        "--enable-simd",
+        "--enable-bulk-memory",
+        "--enable-sign-ext",
+        "--enable-reference-types",
+        "--enable-multivalue",
+        "--enable-bulk-memory-opt",
+        "--enable-call-indirect-overlong"
+      ]
+    },
+    "two_simd": {
+      "wasm_bytes": 20114,
+      "export_functions": {
+        "board_update": "$18",
+        "board_update_many": "$15"
+      },
+      "internal_update_function": "$1",
+      "internal_update_op_histogram": {
+        "func": 1,
+        "param": 1,
+        "local": 43,
+        "global.set": 2,
+        "local.tee": 63,
+        "i32.sub": 18,
+        "global.get": 1,
+        "i32.const": 65,
+        "block": 18,
+        "if": 7,
+        "i32.gt_s": 2,
+        "i32.load": 16,
+        "local.get": 339,
+        "then": 7,
+        "local.set": 74,
+        "i32.xor": 1,
+        "i32.shr_s": 4,
+        "loop": 8,
+        "br_if": 26,
+        "i32.or": 11,
+        "i32.lt_u": 10,
+        "i32.add": 58,
+        "i32.mul": 10,
+        "i32.gt_u": 15,
+        "i32.ge_u": 3,
+        "i32.and": 9,
+        "i32.rem_s": 3,
+        "i32.store8": 2,
+        "i32.load8_u": 8,
+        "select": 3,
+        "i32.ne": 5,
+        "br": 10,
+        "i32x4.splat": 3,
+        "v128.const": 10,
+        "v128.any_true": 1,
+        "v128.or": 2,
+        "i8x16.replace_lane": 24,
+        "i8x16.shuffle": 6,
+        "i32x4.lt_u": 4,
+        "i32x4.add": 8,
+        "i32x4.mul": 4,
+        "i32x4.extract_lane": 24,
+        "i32x4.gt_u": 8,
+        "i32.eq": 4,
+        "i32.eqz": 4,
+        "i32.le_u": 1,
+        "call": 8,
+        "unreachable": 8,
+        "v128.store": 10,
+        "i32.shl": 1,
+        "i8x16.extract_lane_u": 2,
+        "i8x16.max_u": 4,
+        "v128.bitselect": 2,
+        "i8x16.shr_s": 1,
+        "i8x16.shl": 1,
+        "i8x16.splat": 1,
+        "i32.le_s": 1,
+        "v128.load": 4,
+        "v128.and": 1,
+        "i8x16.eq": 2,
+        "i8x16.add": 2,
+        "i8x16.sub": 1,
+        "br_table": 1,
+        "i32.store": 6,
+        "i64.load": 2,
+        "i64.store": 2,
+        "return": 1
+      },
+      "internal_update_static_ops": 1007,
+      "internal_update_static_loops": 8,
+      "internal_update_has_simd": true,
+      "ir_vector_types": [
+        "<16 x i1>",
+        "<16 x i32>",
+        "<16 x i8>"
+      ],
+      "update_calls": {
+        "$22": 1,
+        "$9": 7
+      },
+      "target_features": [
+        "--enable-mutable-globals",
+        "--enable-nontrapping-float-to-int",
+        "--enable-simd",
+        "--enable-bulk-memory",
+        "--enable-sign-ext",
+        "--enable-reference-types",
+        "--enable-multivalue",
+        "--enable-bulk-memory-opt",
+        "--enable-call-indirect-overlong"
+      ]
+    },
+    "current_artifact_comparison": {
+      "current_function": "$1",
+      "reproduced_function": "$1",
+      "internal_update_op_histograms_equal": true,
+      "internal_update_exact_wat_equal": true
+    }
+  },
+  "normal_stage_static_counts": {
+    "row_default": {
+      "cell": {
+        "load8_sites": 9,
+        "store8_sites": 1,
+        "rem_s_sites": 1,
+        "call_sites": 0,
+        "branch_tables": 1
+      }
+    },
+    "two_default": {
+      "horizontal_cell": {
+        "load8_sites": 3,
+        "store8_sites": 1,
+        "rem_s_sites": 1,
+        "call_sites": 0,
+        "branch_tables": 0
+      },
+      "vertical_cell": {
+        "load8_sites": 4,
+        "store8_sites": 1,
+        "rem_s_sites": 0,
+        "call_sites": 0,
+        "branch_tables": 1
+      }
+    }
+  },
+  "node_conditions": {
+    "runs_per_variant_workload": 6,
+    "width": 128,
+    "height": 128,
+    "warmup_updates": 100,
+    "timed_updates": 10000,
+    "call": "one Board.update_many(10000) from JS",
+    "workloads": {
+      "glider": "[(1,0),(2,1),(0,2),(1,2),(2,2)]",
+      "random": "xorshift64 seed 0x123456789abcdef, high bit per step, row-major"
+    },
+    "execution": "fresh Node process and board per sample, sequential; rotate/reverse variant order and alternate workload order",
+    "clock": "performance.now",
+    "setup_and_dump_and_free_excluded": true,
+    "browser_regression_reproduced": false
+  },
+  "node_timing_summary": {
+    "glider": {
+      "row_default": {
+        "median_ms": 457.6136665,
+        "min_ms": 453.591,
+        "max_ms": 483.932209,
+        "all_ms": [
+          455.24795800000004,
+          455.137167,
+          453.591,
+          483.932209,
+          460.002458,
+          459.979375
+        ]
+      },
+      "two_default": {
+        "median_ms": 399.0645205,
+        "min_ms": 395.23970799999995,
+        "max_ms": 416.57233299999996,
+        "all_ms": [
+          399.88304100000005,
+          395.23970799999995,
+          396.8195,
+          416.57233299999996,
+          409.67895799999997,
+          398.246
+        ]
+      },
+      "row_simd": {
+        "median_ms": 463.37175049999996,
+        "min_ms": 454.879458,
+        "max_ms": 475.776625,
+        "all_ms": [
+          460.110959,
+          463.446667,
+          454.879458,
+          475.776625,
+          463.296834,
+          475.488292
+        ]
+      },
+      "two_simd": {
+        "median_ms": 219.853937,
+        "min_ms": 218.758,
+        "max_ms": 223.913375,
+        "all_ms": [
+          219.444458,
+          219.10899999999998,
+          218.758,
+          223.913375,
+          222.480208,
+          220.263416
+        ]
+      }
+    },
+    "random": {
+      "row_default": {
+        "median_ms": 559.444083,
+        "min_ms": 551.387208,
+        "max_ms": 646.590584,
+        "all_ms": [
+          551.387208,
+          569.590334,
+          646.590584,
+          551.9473330000001,
+          564.566375,
+          554.321791
+        ]
+      },
+      "two_default": {
+        "median_ms": 445.38470800000005,
+        "min_ms": 443.711208,
+        "max_ms": 462.479875,
+        "all_ms": [
+          443.711208,
+          444.354584,
+          462.479875,
+          445.443958,
+          445.325458,
+          447.10920799999997
+        ]
+      },
+      "row_simd": {
+        "median_ms": 555.114,
+        "min_ms": 549.957,
+        "max_ms": 688.05875,
+        "all_ms": [
+          550.5994579999999,
+          549.957,
+          614.366791,
+          688.05875,
+          553.604209,
+          556.623791
+        ]
+      },
+      "two_simd": {
+        "median_ms": 221.471583,
+        "min_ms": 220.260375,
+        "max_ms": 226.73808300000002,
+        "all_ms": [
+          224.712709,
+          221.320708,
+          226.73808300000002,
+          221.622458,
+          220.44016699999997,
+          220.260375
+        ]
+      }
+    }
+  },
+  "node_measurements": [
+    {
+      "variant": "row_default",
+      "workload": "glider",
+      "total_ms": 455.24795800000004,
+      "digest": "6f9d9f4435a690fa",
+      "round": 1,
+      "order": 1
+    },
+    {
+      "variant": "two_default",
+      "workload": "glider",
+      "total_ms": 399.88304100000005,
+      "digest": "6f9d9f4435a690fa",
+      "round": 1,
+      "order": 2
+    },
+    {
+      "variant": "row_simd",
+      "workload": "glider",
+      "total_ms": 460.110959,
+      "digest": "6f9d9f4435a690fa",
+      "round": 1,
+      "order": 3
+    },
+    {
+      "variant": "two_simd",
+      "workload": "glider",
+      "total_ms": 219.444458,
+      "digest": "6f9d9f4435a690fa",
+      "round": 1,
+      "order": 4
+    },
+    {
+      "variant": "row_default",
+      "workload": "random",
+      "total_ms": 551.387208,
+      "digest": "2cbbb72c6763189c",
+      "round": 1,
+      "order": 1
+    },
+    {
+      "variant": "two_default",
+      "workload": "random",
+      "total_ms": 443.711208,
+      "digest": "2cbbb72c6763189c",
+      "round": 1,
+      "order": 2
+    },
+    {
+      "variant": "row_simd",
+      "workload": "random",
+      "total_ms": 550.5994579999999,
+      "digest": "2cbbb72c6763189c",
+      "round": 1,
+      "order": 3
+    },
+    {
+      "variant": "two_simd",
+      "workload": "random",
+      "total_ms": 224.712709,
+      "digest": "2cbbb72c6763189c",
+      "round": 1,
+      "order": 4
+    },
+    {
+      "variant": "row_default",
+      "workload": "random",
+      "total_ms": 569.590334,
+      "digest": "2cbbb72c6763189c",
+      "round": 2,
+      "order": 1
+    },
+    {
+      "variant": "two_simd",
+      "workload": "random",
+      "total_ms": 221.320708,
+      "digest": "2cbbb72c6763189c",
+      "round": 2,
+      "order": 2
+    },
+    {
+      "variant": "row_simd",
+      "workload": "random",
+      "total_ms": 549.957,
+      "digest": "2cbbb72c6763189c",
+      "round": 2,
+      "order": 3
+    },
+    {
+      "variant": "two_default",
+      "workload": "random",
+      "total_ms": 444.354584,
+      "digest": "2cbbb72c6763189c",
+      "round": 2,
+      "order": 4
+    },
+    {
+      "variant": "row_default",
+      "workload": "glider",
+      "total_ms": 455.137167,
+      "digest": "6f9d9f4435a690fa",
+      "round": 2,
+      "order": 1
+    },
+    {
+      "variant": "two_simd",
+      "workload": "glider",
+      "total_ms": 219.10899999999998,
+      "digest": "6f9d9f4435a690fa",
+      "round": 2,
+      "order": 2
+    },
+    {
+      "variant": "row_simd",
+      "workload": "glider",
+      "total_ms": 463.446667,
+      "digest": "6f9d9f4435a690fa",
+      "round": 2,
+      "order": 3
+    },
+    {
+      "variant": "two_default",
+      "workload": "glider",
+      "total_ms": 395.23970799999995,
+      "digest": "6f9d9f4435a690fa",
+      "round": 2,
+      "order": 4
+    },
+    {
+      "variant": "row_simd",
+      "workload": "glider",
+      "total_ms": 454.879458,
+      "digest": "6f9d9f4435a690fa",
+      "round": 3,
+      "order": 1
+    },
+    {
+      "variant": "two_simd",
+      "workload": "glider",
+      "total_ms": 218.758,
+      "digest": "6f9d9f4435a690fa",
+      "round": 3,
+      "order": 2
+    },
+    {
+      "variant": "row_default",
+      "workload": "glider",
+      "total_ms": 453.591,
+      "digest": "6f9d9f4435a690fa",
+      "round": 3,
+      "order": 3
+    },
+    {
+      "variant": "two_default",
+      "workload": "glider",
+      "total_ms": 396.8195,
+      "digest": "6f9d9f4435a690fa",
+      "round": 3,
+      "order": 4
+    },
+    {
+      "variant": "row_simd",
+      "workload": "random",
+      "total_ms": 614.366791,
+      "digest": "2cbbb72c6763189c",
+      "round": 3,
+      "order": 1
+    },
+    {
+      "variant": "two_simd",
+      "workload": "random",
+      "total_ms": 226.73808300000002,
+      "digest": "2cbbb72c6763189c",
+      "round": 3,
+      "order": 2
+    },
+    {
+      "variant": "row_default",
+      "workload": "random",
+      "total_ms": 646.590584,
+      "digest": "2cbbb72c6763189c",
+      "round": 3,
+      "order": 3
+    },
+    {
+      "variant": "two_default",
+      "workload": "random",
+      "total_ms": 462.479875,
+      "digest": "2cbbb72c6763189c",
+      "round": 3,
+      "order": 4
+    },
+    {
+      "variant": "row_simd",
+      "workload": "random",
+      "total_ms": 688.05875,
+      "digest": "2cbbb72c6763189c",
+      "round": 4,
+      "order": 1
+    },
+    {
+      "variant": "two_default",
+      "workload": "random",
+      "total_ms": 445.443958,
+      "digest": "2cbbb72c6763189c",
+      "round": 4,
+      "order": 2
+    },
+    {
+      "variant": "row_default",
+      "workload": "random",
+      "total_ms": 551.9473330000001,
+      "digest": "2cbbb72c6763189c",
+      "round": 4,
+      "order": 3
+    },
+    {
+      "variant": "two_simd",
+      "workload": "random",
+      "total_ms": 221.622458,
+      "digest": "2cbbb72c6763189c",
+      "round": 4,
+      "order": 4
+    },
+    {
+      "variant": "row_simd",
+      "workload": "glider",
+      "total_ms": 475.776625,
+      "digest": "6f9d9f4435a690fa",
+      "round": 4,
+      "order": 1
+    },
+    {
+      "variant": "two_default",
+      "workload": "glider",
+      "total_ms": 416.57233299999996,
+      "digest": "6f9d9f4435a690fa",
+      "round": 4,
+      "order": 2
+    },
+    {
+      "variant": "row_default",
+      "workload": "glider",
+      "total_ms": 483.932209,
+      "digest": "6f9d9f4435a690fa",
+      "round": 4,
+      "order": 3
+    },
+    {
+      "variant": "two_simd",
+      "workload": "glider",
+      "total_ms": 223.913375,
+      "digest": "6f9d9f4435a690fa",
+      "round": 4,
+      "order": 4
+    },
+    {
+      "variant": "row_default",
+      "workload": "glider",
+      "total_ms": 460.002458,
+      "digest": "6f9d9f4435a690fa",
+      "round": 5,
+      "order": 1
+    },
+    {
+      "variant": "two_default",
+      "workload": "glider",
+      "total_ms": 409.67895799999997,
+      "digest": "6f9d9f4435a690fa",
+      "round": 5,
+      "order": 2
+    },
+    {
+      "variant": "row_simd",
+      "workload": "glider",
+      "total_ms": 463.296834,
+      "digest": "6f9d9f4435a690fa",
+      "round": 5,
+      "order": 3
+    },
+    {
+      "variant": "two_simd",
+      "workload": "glider",
+      "total_ms": 222.480208,
+      "digest": "6f9d9f4435a690fa",
+      "round": 5,
+      "order": 4
+    },
+    {
+      "variant": "row_default",
+      "workload": "random",
+      "total_ms": 564.566375,
+      "digest": "2cbbb72c6763189c",
+      "round": 5,
+      "order": 1
+    },
+    {
+      "variant": "two_default",
+      "workload": "random",
+      "total_ms": 445.325458,
+      "digest": "2cbbb72c6763189c",
+      "round": 5,
+      "order": 2
+    },
+    {
+      "variant": "row_simd",
+      "workload": "random",
+      "total_ms": 553.604209,
+      "digest": "2cbbb72c6763189c",
+      "round": 5,
+      "order": 3
+    },
+    {
+      "variant": "two_simd",
+      "workload": "random",
+      "total_ms": 220.44016699999997,
+      "digest": "2cbbb72c6763189c",
+      "round": 5,
+      "order": 4
+    },
+    {
+      "variant": "row_default",
+      "workload": "random",
+      "total_ms": 554.321791,
+      "digest": "2cbbb72c6763189c",
+      "round": 6,
+      "order": 1
+    },
+    {
+      "variant": "two_simd",
+      "workload": "random",
+      "total_ms": 220.260375,
+      "digest": "2cbbb72c6763189c",
+      "round": 6,
+      "order": 2
+    },
+    {
+      "variant": "row_simd",
+      "workload": "random",
+      "total_ms": 556.623791,
+      "digest": "2cbbb72c6763189c",
+      "round": 6,
+      "order": 3
+    },
+    {
+      "variant": "two_default",
+      "workload": "random",
+      "total_ms": 447.10920799999997,
+      "digest": "2cbbb72c6763189c",
+      "round": 6,
+      "order": 4
+    },
+    {
+      "variant": "row_default",
+      "workload": "glider",
+      "total_ms": 459.979375,
+      "digest": "6f9d9f4435a690fa",
+      "round": 6,
+      "order": 1
+    },
+    {
+      "variant": "two_simd",
+      "workload": "glider",
+      "total_ms": 220.263416,
+      "digest": "6f9d9f4435a690fa",
+      "round": 6,
+      "order": 2
+    },
+    {
+      "variant": "row_simd",
+      "workload": "glider",
+      "total_ms": 475.488292,
+      "digest": "6f9d9f4435a690fa",
+      "round": 6,
+      "order": 3
+    },
+    {
+      "variant": "two_default",
+      "workload": "glider",
+      "total_ms": 398.246,
+      "digest": "6f9d9f4435a690fa",
+      "round": 6,
+      "order": 4
+    }
+  ],
+  "verification": {
+    "wasm_reference_checks": {
+      "row_default": {
+        "passed": true,
+        "dimensions": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            16,
+            9
+          ],
+          [
+            17,
+            9
+          ],
+          [
+            31,
+            17
+          ],
+          [
+            127,
+            129
+          ],
+          [
+            128,
+            128
+          ]
+        ],
+        "seeds": [
+          1,
+          42,
+          123456789
+        ],
+        "individual_generations": 32,
+        "batch_generations_after_set": 16
+      },
+      "two_default": {
+        "passed": true,
+        "dimensions": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            16,
+            9
+          ],
+          [
+            17,
+            9
+          ],
+          [
+            31,
+            17
+          ],
+          [
+            127,
+            129
+          ],
+          [
+            128,
+            128
+          ]
+        ],
+        "seeds": [
+          1,
+          42,
+          123456789
+        ],
+        "individual_generations": 32,
+        "batch_generations_after_set": 16
+      },
+      "row_simd": {
+        "passed": true,
+        "dimensions": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            16,
+            9
+          ],
+          [
+            17,
+            9
+          ],
+          [
+            31,
+            17
+          ],
+          [
+            127,
+            129
+          ],
+          [
+            128,
+            128
+          ]
+        ],
+        "seeds": [
+          1,
+          42,
+          123456789
+        ],
+        "individual_generations": 32,
+        "batch_generations_after_set": 16
+      },
+      "two_simd": {
+        "passed": true,
+        "dimensions": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            16,
+            9
+          ],
+          [
+            17,
+            9
+          ],
+          [
+            31,
+            17
+          ],
+          [
+            127,
+            129
+          ],
+          [
+            128,
+            128
+          ]
+        ],
+        "seeds": [
+          1,
+          42,
+          123456789
+        ],
+        "individual_generations": 32,
+        "batch_generations_after_set": 16
+      }
+    },
+    "benchmarks": "48 successful; every final full-grid FNV-1a matches known prior baseline",
+    "glider_digest": "6f9d9f4435a690fa",
+    "random_digest": "2cbbb72c6763189c",
+    "current_shipped_update_exact_WAT_matches_reproduced_default_two_pass": true,
+    "source_config_and_current_pkg_hashes_unchanged": true,
+    "browser_profile_or_remeasurement": false,
+    "hardware_counters": false
+  },
+  "conclusion_scope": "Default Wasm lacks the native multi-cell SIMD benefit; extra scratch traffic/loop overhead is a plausible browser-specific regression factor but not isolated. Node default runs improved, so browser slowdown cause remains unresolved. Explicit simd128 materially helps two-pass in Node only.",
+  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/wasm-convolution-analysis-2026-12-31"
+}
