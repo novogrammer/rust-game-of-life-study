@@ -1,19 +1,28 @@
 import type { Board } from './board';
+import type { Board as WasmBoard } from '../wasm/pkg/wasm.js';
 
 export function benchmark(board: Board, iterations: number) {
-  if (!Number.isInteger(iterations) || iterations <= 0) {
-    throw new RangeError('iterations must be a positive integer');
+  return measure(board, iterations, (count) => {
+    for (let i = 0; i < count; i++) {
+      board.update();
+    }
+  });
+}
+
+export function benchmarkWasmBatch(board: WasmBoard, iterations: number) {
+  return measure(board, iterations, (count) => board.update_many(count));
+}
+
+function measure(board: Board, iterations: number, runUpdates: (count: number) => void) {
+  if (!Number.isInteger(iterations) || iterations <= 0 || iterations > 0xffffffff) {
+    throw new RangeError('iterations must be an integer between 1 and u32::MAX');
   }
 
-  for (let i = 0; i < 100; i++) {
-    board.update();
-  }
+  runUpdates(100);
 
   const start = performance.now();
 
-  for (let i = 0; i < iterations; i++) {
-    board.update();
-  }
+  runUpdates(iterations);
 
   const elapsed = performance.now() - start;
 

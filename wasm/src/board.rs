@@ -55,6 +55,11 @@ impl Board {
         }
         self.swap();
     }
+    pub fn update_many(&mut self, iterations: u32) {
+        for _ in 0..iterations {
+            self.update();
+        }
+    }
 }
 
 impl Board {
@@ -161,6 +166,26 @@ mod tests {
 
         assert_eq!(board.ping.buffer, vec![0, 1, 1, 0]);
         assert_eq!(board.pong.buffer, vec![1, 0, 0, 1]);
+    }
+
+    #[test]
+    fn update_many_matches_repeated_updates() {
+        for iterations in [0, 1, 2, 3, 4, 5, 16] {
+            let mut repeated = Board::new(8, 8);
+            let mut batched = Board::new(8, 8);
+            for (x, y) in [(1, 0), (2, 1), (0, 2), (1, 2), (2, 2)] {
+                repeated.set(x, y, 1);
+                batched.set(x, y, 1);
+            }
+
+            for _ in 0..iterations {
+                repeated.update();
+            }
+            batched.update_many(iterations);
+
+            assert_eq!(batched.ping.buffer, repeated.ping.buffer, "iterations: {iterations}");
+            assert_eq!(batched.pong.buffer, repeated.pong.buffer, "iterations: {iterations}");
+        }
     }
 
     #[test]

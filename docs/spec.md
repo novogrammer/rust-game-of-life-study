@@ -41,11 +41,13 @@ Rustでライフゲームの盤面と世代更新を実装し、Wasm経由でTyp
 | `get(x, y)` | 現在のセル値を返す。座標は折り返される |
 | `set(x, y, value)` | 現在のセル値を変更する。座標は折り返される |
 | `update()` | 全セルを更新し、1世代進める |
+| `update_many(iterations)` | Rust内で `update()` を指定回数呼び出す。0回なら変更しない |
 | `dump()` | 現在の全セルを行順の `Uint8Array` として返す |
 
 `dump()` は盤面のコピーを返す。返された配列の変更は盤面に影響せず、
 その後の盤面の変更も取得済みの配列には反映されない。
 不要になったJS側の `Board` は、wasm-bindgenが生成する `free()` で解放できる。
+`update_many` の回数は `u32` で、JavaScriptからはその範囲の整数を `Number` で渡す。
 
 ## 内部構造
 
@@ -78,7 +80,7 @@ Rustでライフゲームの盤面と世代更新を実装し、Wasm経由でTyp
 `JsBoard` は `implements Board` で明示的に実装する。
 Wasm版は生成コードを変更せず、同じメソッドを持つことでこのインターフェースを満たす。
 `main.ts` ではWasm版のクラスを `WasmBoard` として読み込み、共通の型名と区別する。
-Wasm版固有の `free()` は共通インターフェースに含めない。
+Wasm版固有の `free()` と `update_many()` は共通インターフェースに含めない。
 
 `JsBoard` は比較用の実装で、`width()`・`height()`・`get()`・`set()`・`update()`・`dump()` を持つ。
 セルは2枚の `Uint8Array` に保持し、Rust版と同じ走査順序、周囲8方向の計算、更新ルールで全セルを更新する。
