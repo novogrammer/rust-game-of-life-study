@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "aggregation": "sum non-ratio metrics; cycle-weight ratio metrics per thread/timestamp/duration/core bucket; XML id/ref resolved",
+  "runs": [
+    {
+      "run": "bottlenecks-1",
+      "input": "bottlenecks-1-metrics.xml.gz",
+      "scope": "board::tests::update_many_benchmark thread; includes setup, 100 warmup updates, 10000 timed updates and teardown",
+      "buckets": 2078,
+      "cores": [
+        "CPU 0 (E Core)",
+        "CPU 2 (P Core)",
+        "CPU 3 (P Core)",
+        "CPU 4 (P Core)",
+        "CPU 5 (P Core)",
+        "CPU 6 (P Core)",
+        "CPU 7 (P Core)",
+        "CPU 8 (P Core)",
+        "CPU 9 (P Core)"
+      ],
+      "total_ms": 1353.307666,
+      "ms_per_update": 0.135330767,
+      "counts": {
+        "cycle": 4293122630
+      },
+      "cycle_weighted_ratios": {
+        "delivery": 0.010222969213440073,
+        "discarded": 1.6161312099626653e-06,
+        "processing": 0.23282029003745178,
+        "useful": 0.7569551231128725
+      },
+      "metric_labels": {
+        "cycle": "Cycles",
+        "delivery": "Instruction Delivery Bottleneck",
+        "discarded": "Discarded Bottleneck",
+        "processing": "Instruction Processing Bottleneck",
+        "useful": "Useful"
+      }
+    },
+    {
+      "run": "bottlenecks-2",
+      "input": "bottlenecks-2-metrics.xml.gz",
+      "scope": "board::tests::update_many_benchmark thread; includes setup, 100 warmup updates, 10000 timed updates and teardown",
+      "buckets": 2078,
+      "cores": [
+        "CPU 2 (P Core)",
+        "CPU 3 (P Core)",
+        "CPU 4 (P Core)",
+        "CPU 5 (P Core)",
+        "CPU 6 (P Core)",
+        "CPU 7 (P Core)",
+        "CPU 8 (P Core)",
+        "CPU 9 (P Core)"
+      ],
+      "total_ms": 1349.476,
+      "ms_per_update": 0.1349476,
+      "counts": {
+        "cycle": 4289169275
+      },
+      "cycle_weighted_ratios": {
+        "delivery": 0.009739867956101139,
+        "discarded": 1.0892843189645388e-06,
+        "processing": 0.23260635845378966,
+        "useful": 0.757652682802696
+      },
+      "metric_labels": {
+        "cycle": "Cycles",
+        "delivery": "Instruction Delivery Bottleneck",
+        "discarded": "Discarded Bottleneck",
+        "processing": "Instruction Processing Bottleneck",
+        "useful": "Useful"
+      }
+    },
+    {
+      "run": "delivery-1",
+      "input": "delivery-1-metrics.xml.gz",
+      "scope": "board::tests::update_many_benchmark thread; includes setup, 100 warmup updates, 10000 timed updates and teardown",
+      "buckets": 2096,
+      "cores": [
+        "CPU 0 (E Core)",
+        "CPU 2 (P Core)",
+        "CPU 3 (P Core)",
+        "CPU 4 (P Core)",
+        "CPU 5 (P Core)",
+        "CPU 6 (P Core)",
+        "CPU 7 (P Core)",
+        "CPU 8 (P Core)",
+        "CPU 9 (P Core)"
+      ],
+      "total_ms": 1347.394083,
+      "ms_per_update": 0.134739408,
+      "counts": {
+        "cycle": 4275485652
+      },
+      "cycle_weighted_ratios": {
+        "delivery_bandwidth": 0.007511025907397925,
+        "delivery_latency": 0.0007322014659943492
+      },
+      "metric_labels": {
+        "cycle": "Cycles",
+        "delivery_bandwidth": "Instruction Delivery Bandwidth",
+        "delivery_latency": "Instruction Delivery Latency"
+      }
+    },
+    {
+      "run": "discarded-1",
+      "input": "discarded-1-metrics.xml.gz",
+      "scope": "board::tests::update_many_benchmark thread; includes setup, 100 warmup updates, 10000 timed updates and teardown",
+      "buckets": 2138,
+      "cores": [
+        "CPU 0 (E Core)",
+        "CPU 1 (E Core)",
+        "CPU 2 (P Core)",
+        "CPU 3 (P Core)",
+        "CPU 4 (P Core)",
+        "CPU 5 (P Core)",
+        "CPU 6 (P Core)",
+        "CPU 7 (P Core)",
+        "CPU 8 (P Core)",
+        "CPU 9 (P Core)"
+      ],
+      "total_ms": 1350.01925,
+      "ms_per_update": 0.135001925,
+      "counts": {
+        "cycle": 4296630225,
+        "discarded_branch": 1397245,
+        "discarded_cond_branch": 1396204,
+        "discarded_memory": 3,
+        "discarded_other_branch": 1041
+      },
+      "cycle_weighted_ratios": {},
+      "metric_labels": {
+        "cycle": "Cycles",
+        "discarded_branch": "Incorrectly-predicted Branches",
+        "discarded_cond_branch": "Incorrectly-predicted Conditional Branches",
+        "discarded_memory": "Unpredicted Memory Dependencies",
+        "discarded_other_branch": "Incorrectly-predicted Other Branches"
+      }
+    },
+    {
+      "run": "discarded-2",
+      "input": "discarded-2-metrics.xml.gz",
+      "scope": "board::tests::update_many_benchmark thread; includes setup, 100 warmup updates, 10000 timed updates and teardown",
+      "buckets": 2212,
+      "cores": [
+        "CPU 0 (E Core)",
+        "CPU 1 (E Core)",
+        "CPU 2 (P Core)",
+        "CPU 3 (P Core)",
+        "CPU 4 (P Core)",
+        "CPU 5 (P Core)",
+        "CPU 6 (P Core)",
+        "CPU 7 (P Core)",
+        "CPU 8 (P Core)",
+        "CPU 9 (P Core)"
+      ],
+      "total_ms": 1351.676334,
+      "ms_per_update": 0.135167633,
+      "counts": {
+        "cycle": 4276572118,
+        "discarded_branch": 1398201,
+        "discarded_cond_branch": 1397092,
+        "discarded_memory": 5,
+        "discarded_other_branch": 1109
+      },
+      "cycle_weighted_ratios": {},
+      "metric_labels": {
+        "cycle": "Cycles",
+        "discarded_branch": "Incorrectly-predicted Branches",
+        "discarded_cond_branch": "Incorrectly-predicted Conditional Branches",
+        "discarded_memory": "Unpredicted Memory Dependencies",
+        "discarded_other_branch": "Incorrectly-predicted Other Branches"
+      }
+    },
+    {
+      "run": "l1d-1",
+      "input": "l1d-1-metrics.xml.gz",
+      "scope": "board::tests::update_many_benchmark thread; includes setup, 100 warmup updates, 10000 timed updates and teardown",
+      "buckets": 2344,
+      "cores": [
+        "CPU 0 (E Core)",
+        "CPU 1 (E Core)",
+        "CPU 2 (P Core)",
+        "CPU 3 (P Core)",
+        "CPU 4 (P Core)",
+        "CPU 5 (P Core)",
+        "CPU 6 (P Core)",
+        "CPU 7 (P Core)",
+        "CPU 8 (P Core)",
+        "CPU 9 (P Core)"
+      ],
+      "total_ms": 1347.451458,
+      "ms_per_update": 0.134745146,
+      "counts": {
+        "cycle": 4276182787,
+        "l1d_load_miss": 96088,
+        "l1d_store_miss": 90313,
+        "l1d_tlb_miss": 7420
+      },
+      "cycle_weighted_ratios": {},
+      "metric_labels": {
+        "cycle": "Cycles",
+        "l1d_load_miss": "L1D Cache Load Misses",
+        "l1d_store_miss": "L1D Cache Store Misses",
+        "l1d_tlb_miss": "L1D TLB Misses"
+      }
+    },
+    {
+      "run": "l1d-2",
+      "input": "l1d-2-metrics.xml.gz",
+      "scope": "board::tests::update_many_benchmark thread; includes setup, 100 warmup updates, 10000 timed updates and teardown",
+      "buckets": 2148,
+      "cores": [
+        "CPU 0 (E Core)",
+        "CPU 1 (E Core)",
+        "CPU 2 (P Core)",
+        "CPU 3 (P Core)",
+        "CPU 4 (P Core)",
+        "CPU 5 (P Core)",
+        "CPU 6 (P Core)",
+        "CPU 7 (P Core)",
+        "CPU 8 (P Core)",
+        "CPU 9 (P Core)"
+      ],
+      "total_ms": 1349.29625,
+      "ms_per_update": 0.134929625,
+      "counts": {
+        "cycle": 4300955608,
+        "l1d_load_miss": 75492,
+        "l1d_store_miss": 74970,
+        "l1d_tlb_miss": 6025
+      },
+      "cycle_weighted_ratios": {},
+      "metric_labels": {
+        "cycle": "Cycles",
+        "l1d_load_miss": "L1D Cache Load Misses",
+        "l1d_store_miss": "L1D Cache Store Misses",
+        "l1d_tlb_miss": "L1D TLB Misses"
+      }
+    }
+  ],
+  "environment": {
+    "cpu": "Apple M1 Pro",
+    "cpu_cores": {
+      "performance": 8,
+      "efficiency": 2
+    },
+    "memory_gb": 32,
+    "os": "macOS 27.3.1 (26C91)",
+    "instruments": "27.2 (27B52)",
+    "rustc": "1.101.0",
+    "llvm": "23.1.8",
+    "target": "aarch64-apple-darwin",
+    "recording_date_local": "2026-12-31",
+    "counting_level": "EL0",
+    "debug_information": 2,
+    "force_frame_pointers": true
+  },
+  "conditions": {
+    "width": 128,
+    "height": 128,
+    "initial_state": "glider",
+    "warmup_updates": 100,
+    "timed_updates": 10000,
+    "separate_process_per_run": true,
+    "source_sha256": {
+      "wasm/src/board.rs": "bd1b721e5fcebf21a357e7d99478066d841db1d05179f71b64ecdf1a126b464e",
+      "wasm/src/grid.rs": "364e848043df9512bf62469e6cb4cdcd4c82eb1a6a0ff6d563215bc99a327021",
+      "wasm/src/lib.rs": "5392941fd24d838fbac09076cf2ff739d8659ab763cb59faf7d399ffa4d13518"
+    }
+  }
+}
