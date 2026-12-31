@@ -189,6 +189,38 @@ mod tests {
     }
 
     #[test]
+    #[cfg(not(target_arch = "wasm32"))]
+    #[ignore = "manual performance measurement; run with --release --ignored --nocapture"]
+    fn update_many_benchmark() {
+        use std::hint::black_box;
+        use std::time::Instant;
+
+        let width = 128;
+        let height = 128;
+        let iterations = 100_000;
+        let mut board = Board::new(black_box(width), black_box(height));
+        for (x, y) in [(1, 0), (2, 1), (0, 2), (1, 2), (2, 2)] {
+            board.set(x, y, 1);
+        }
+
+        board.update_many(100);
+
+        let start = Instant::now();
+        black_box(&mut board).update_many(black_box(iterations));
+        let elapsed = start.elapsed();
+        black_box(&board);
+
+        let total_ms = elapsed.as_secs_f64() * 1000.0;
+        println!(
+            "Rust native ({}, {}): width={width}, height={height}, iterations={iterations}, totalMs={total_ms:.6}, msPerUpdate={:.9}, debugAssertions={}",
+            std::env::consts::OS,
+            std::env::consts::ARCH,
+            total_ms / f64::from(iterations),
+            cfg!(debug_assertions),
+        );
+    }
+
+    #[test]
     fn update_advances_generation() {
         let mut board = Board::new(5, 5);
         // 左右の端をまたぐ横3セルが、縦3セルと交互に変化する。
