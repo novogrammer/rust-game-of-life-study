@@ -51,75 +51,38 @@ impl Board {
     pub fn dump(&self) -> Vec<u8> {
         self.ping.buffer.clone()
     }
-    #[cfg(all(feature = "parallel", not(target_arch = "wasm32")))]
     pub fn update(&mut self) {
         let width = self.width as usize;
         let height = self.height as usize;
         let source = &self.ping.buffer;
         let horizontal = &mut self.horizontal_sums;
 
-        // 横方向の3セル合計を行単位で並列に作る。
-        horizontal
-            .par_chunks_mut(width)
-            .enumerate()
-            .for_each(|(y, horizontal_row)| {
-                let row_start = y * width;
-                let source_row = &source[row_start..row_start + width];
-                for x in 0..width as i32 {
-                    let left = (x - 1).rem_euclid(width as i32) as usize;
-                    let right = (x + 1).rem_euclid(width as i32) as usize;
-                    let x = x as usize;
-                    horizontal_row[x] = source_row[left] + source_row[x] + source_row[right];
-                }
-            });
+        // 横方向の3セル合計を行単位で作る。
+        #[cfg(all(feature = "parallel", not(target_arch = "wasm32")))]
+        let rows = horizontal.par_chunks_mut(width);
+        #[cfg(not(all(feature = "parallel", not(target_arch = "wasm32"))))]
+        let rows = horizontal.chunks_mut(width);
 
-        // 全行の横合計が揃ってから、次状態を行単位で並列に求める。
-        let target = &mut self.pong.buffer;
-        target
-            .par_chunks_mut(width)
-            .enumerate()
-            .for_each(|(y, target_row)| {
-                let y = y as i32;
-                let top_row_start = (y - 1).rem_euclid(height as i32) as usize * width;
-                let current_row_start = y as usize * width;
-                let bottom_row_start = (y + 1).rem_euclid(height as i32) as usize * width;
-                let top_row = &horizontal[top_row_start..top_row_start + width];
-                let current_row = &horizontal[current_row_start..current_row_start + width];
-                let bottom_row = &horizontal[bottom_row_start..bottom_row_start + width];
-                let source_row = &source[current_row_start..current_row_start + width];
-                for x in 0..width as i32 {
-                    let x = x as usize;
-                    let current_state = source_row[x];
-                    let neighbor_count = top_row[x] + current_row[x] + bottom_row[x] - current_state;
-                    target_row[x] = next_state(current_state, neighbor_count);
-                }
-            });
-        self.swap();
-    }
-
-    #[cfg(not(all(feature = "parallel", not(target_arch = "wasm32"))))]
-    pub fn update(&mut self) {
-        let width = self.width as usize;
-        let height = self.height as usize;
-        let source = &self.ping.buffer;
-        let horizontal = &mut self.horizontal_sums;
-
-        // 横方向の3セル合計を全セル分作る。
-        for y in 0..height as i32 {
-            let row_start = y as usize * width;
+        rows.enumerate().for_each(|(y, horizontal_row)| {
+            let row_start = y * width;
             let source_row = &source[row_start..row_start + width];
-            let horizontal_row = &mut horizontal[row_start..row_start + width];
             for x in 0..width as i32 {
                 let left = (x - 1).rem_euclid(width as i32) as usize;
                 let right = (x + 1).rem_euclid(width as i32) as usize;
                 let x = x as usize;
                 horizontal_row[x] = source_row[left] + source_row[x] + source_row[right];
             }
-        }
+        });
 
-        // 横合計を縦に足し、自分自身を除いて次状態を求める。
+        // 全行の横合計が揃ってから、次状態を行単位で求める。
         let target = &mut self.pong.buffer;
-        for y in 0..height as i32 {
+        #[cfg(all(feature = "parallel", not(target_arch = "wasm32")))]
+        let rows = target.par_chunks_mut(width);
+        #[cfg(not(all(feature = "parallel", not(target_arch = "wasm32"))))]
+        let rows = target.chunks_mut(width);
+
+        rows.enumerate().for_each(|(y, target_row)| {
+            let y = y as i32;
             let top_row_start = (y - 1).rem_euclid(height as i32) as usize * width;
             let current_row_start = y as usize * width;
             let bottom_row_start = (y + 1).rem_euclid(height as i32) as usize * width;
@@ -127,16 +90,16 @@ impl Board {
             let current_row = &horizontal[current_row_start..current_row_start + width];
             let bottom_row = &horizontal[bottom_row_start..bottom_row_start + width];
             let source_row = &source[current_row_start..current_row_start + width];
-            let target_row = &mut target[current_row_start..current_row_start + width];
             for x in 0..width as i32 {
                 let x = x as usize;
                 let current_state = source_row[x];
                 let neighbor_count = top_row[x] + current_row[x] + bottom_row[x] - current_state;
                 target_row[x] = next_state(current_state, neighbor_count);
             }
-        }
+        });
         self.swap();
     }
+
     pub fn update_many(&mut self, iterations: u32) {
         for _ in 0..iterations {
             self.update();
@@ -149,7 +112,6 @@ impl Board {
         std::mem::swap(&mut self.ping, &mut self.pong);
     }
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;

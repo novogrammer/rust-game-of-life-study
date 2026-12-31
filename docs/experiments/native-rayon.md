@@ -7,6 +7,8 @@
 採用の目的は、ネイティブの並列処理とWasmの逐次処理を両立すること。
 以下の数値と「比較実験時」の検証結果は、採用前の一時コピーでの記録であり、本体反映後の再計測値ではない。
 本体はfeatureなしでは逐次処理、ネイティブかつ `--features parallel` で並列処理になる。Wasmはfeatureを指定しても逐次処理。
+現在の本体では `update` を1つにまとめ、行イテレーターの生成だけを `cfg` で切り替える。
+共通化後の速度は未計測であり、以下の数値は過去の比較として読む。
 並列版はRayonの既定のグローバルスレッドプールを使用し、この実験の専用プールや固定スレッド数は持ち込んでいない。
 
 128×128では4スレッドの中央値で約10〜11%短縮したが、逐次版より遅い測定もあり、安定した改善とは言い切れない。
@@ -161,10 +163,12 @@ Wasmの実行・ブラウザー確認・速度計測は未実施。
 ### parallel feature導入後の確認とテスト手順
 
 Rayonをネイティブ限定のoptional依存に変更し、`parallel = ["dep:rayon"]` を追加した。
-既定のfeatureは空。並列用のimportと `update` は
-`#[cfg(all(feature = "parallel", not(target_arch = "wasm32")))]` で選び、
-それ以外では共通の逐次 `update` を使う。
-計算処理と既存テストの内容は変えず、同じテストを両方の構成で実行した。
+既定のfeatureは空。現在は `update` を1つにまとめ、横・縦それぞれの行イテレーターを
+`#[cfg(all(feature = "parallel", not(target_arch = "wasm32")))]` なら `par_chunks_mut(width)`、
+それ以外なら `chunks_mut(width)` で作る。
+Rayonのimportも同じ条件で有効にし、行の計算・段階間の待ち合わせ・最後の交換は共通化した。
+逐次版の走査形式も従来のyループから行イテレーターへ変更した。
+共通化後も既存テストを変更せず、以下の構成をすべて再実行した。
 
 プロジェクトルートから次のコマンドでテストできる。
 
@@ -189,7 +193,9 @@ cargo build --offline --release --manifest-path wasm/Cargo.toml --target wasm32-
 
 `cargo tree --offline` で、ネイティブは `parallel` 有効時だけRayonを含み、
 Wasmはfeatureの有無にかかわらずRayonを含まないことも確認した。
-feature導入後の速度計測・ブラウザー確認は実施していない。
+feature導入後と今回の共通化後の速度計測・ブラウザー確認は実施していない。
+過去の行分割逐次版は元のyループ版より遅かったため、共通化しても速度が維持されるとは限らない。
+共通化後は、通常の `npm run build:wasm`（wasm-optを含む）と `npm run build` も成功した。
 
 ## 記録と再実行
 
