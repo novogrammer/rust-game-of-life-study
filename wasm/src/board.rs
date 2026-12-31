@@ -15,17 +15,22 @@ pub struct Board {
     height: u32,
     ping: Grid,
     pong: Grid,
+    horizontal_sums: Vec<u8>,
 }
 
 #[wasm_bindgen]
 impl Board {
     #[wasm_bindgen(constructor)]
     pub fn new(width: u32, height: u32) -> Self {
+        let ping = Grid::new(width, height);
+        let pong = Grid::new(width, height);
+        let horizontal_sums = vec![0; ping.buffer.len()];
         Self {
             width,
             height,
-            ping:Grid::new(width,height),
-            pong:Grid::new(width,height),
+            ping,
+            pong,
+            horizontal_sums,
         }
     }
 
@@ -48,32 +53,36 @@ impl Board {
         let width = self.width as usize;
         let height = self.height as usize;
         let source = &self.ping.buffer;
-        let target = &mut self.pong.buffer;
+        let horizontal = &mut self.horizontal_sums;
 
+        // 横方向の3セル合計を全セル分作る。
         for y in 0..height as i32 {
-            let top_row_start = (y - 1).rem_euclid(height as i32) as usize * width;
-            let current_row_start = y as usize * width;
-            let bottom_row_start = (y + 1).rem_euclid(height as i32) as usize * width;
-
-            let top_row = &source[top_row_start..top_row_start + width];
-            let current_row = &source[current_row_start..current_row_start + width];
-            let bottom_row = &source[bottom_row_start..bottom_row_start + width];
-            let target_row = &mut target[current_row_start..current_row_start + width];
-
+            let row_start = y as usize * width;
+            let source_row = &source[row_start..row_start + width];
+            let horizontal_row = &mut horizontal[row_start..row_start + width];
             for x in 0..width as i32 {
                 let left = (x - 1).rem_euclid(width as i32) as usize;
                 let right = (x + 1).rem_euclid(width as i32) as usize;
                 let x = x as usize;
-                let neighbor_count = top_row[left]
-                    + top_row[x]
-                    + top_row[right]
-                    + current_row[left]
-                    + current_row[right]
-                    + bottom_row[left]
-                    + bottom_row[x]
-                    + bottom_row[right];
+                horizontal_row[x] = source_row[left] + source_row[x] + source_row[right];
+            }
+        }
 
-                let current_state = current_row[x];
+        // 横合計を縦に足し、自分自身を除いて次状態を求める。
+        let target = &mut self.pong.buffer;
+        for y in 0..height as i32 {
+            let top_row_start = (y - 1).rem_euclid(height as i32) as usize * width;
+            let current_row_start = y as usize * width;
+            let bottom_row_start = (y + 1).rem_euclid(height as i32) as usize * width;
+            let top_row = &horizontal[top_row_start..top_row_start + width];
+            let current_row = &horizontal[current_row_start..current_row_start + width];
+            let bottom_row = &horizontal[bottom_row_start..bottom_row_start + width];
+            let source_row = &source[current_row_start..current_row_start + width];
+            let target_row = &mut target[current_row_start..current_row_start + width];
+            for x in 0..width as i32 {
+                let x = x as usize;
+                let current_state = source_row[x];
+                let neighbor_count = top_row[x] + current_row[x] + bottom_row[x] - current_state;
                 target_row[x] = next_state(current_state, neighbor_count);
             }
         }
@@ -125,6 +134,7 @@ mod tests {
         assert_eq!(board.ping.height, 80);
         assert_eq!(board.pong.width, 100);
         assert_eq!(board.pong.height, 80);
+        assert_eq!(board.horizontal_sums, vec![0; 100 * 80]);
     }
     #[test]
     fn get_returns_cell_value() {

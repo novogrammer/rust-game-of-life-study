@@ -2,8 +2,8 @@
 
 - [現在の仕様](spec.md)：盤面、更新ルール、公開APIと内部構造。
 - [計測方法と基準値](benchmark.md)：採用実装の計測条件・参考値とビルド方法。
-- [行スライス化後のRustネイティブの実行時プロファイル](native-profile-row-slices.md)：現行版の読み出し・加算などの分布を、生のPCと生成コードで照合。
-- [横・縦2段階の畳み込み比較](experiments/native-convolution.md)：中間バッファーで合計を分解し、縦方向の複数セルSIMD化・速度・追加メモリを比較。未採用。
+- [2段階畳み込み導入前のRustネイティブの実行時プロファイル](native-profile-row-slices.md)：8近傍を直接加算する行スライス版の分布を、生のPCと生成コードで照合。
+- [横・縦2段階の畳み込み比較と採用判断](experiments/native-convolution.md)：中間バッファーで合計を分解し、縦方向の複数セルSIMD化・速度・追加メモリを確認して本体へ採用。
 - [自動ベクトル化を無効にした比較](experiments/native-no-vector.md)：同一ソースを別フラグでビルドし、スカラー加算への変化と速度を確認。未採用。
 - [一時コピーでのu32加算の比較](experiments/native-u32-sum.md)：加算型を広げてもSIMD加算・取り出しが残った実験。未採用。
 - [行スライス導入前のRustネイティブの実行時プロファイル](native-profile-shared.md)：添字共有版を再計測し、PCと生成コードで重い領域を照合。
