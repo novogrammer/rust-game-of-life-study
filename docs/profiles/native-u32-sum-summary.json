@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "status": "temporary-copy experiment only; not adopted",
+  "source_commit": "fbf59b92568e624163fadac78e9055dad16f51d1",
+  "source_sha256": {
+    "wasm/Cargo.toml": "441d95741d52aaa1b309ce20bf9967828fe0e409273311db038e968cce9685c3",
+    "wasm/Cargo.lock": "8aa3f149e217fd82aebdd88f025ac5145cba0647e0bce22bf9cace6604dc1a06",
+    "wasm/src/lib.rs": "5392941fd24d838fbac09076cf2ff739d8659ab763cb59faf7d399ffa4d13518",
+    "wasm/src/board.rs": "dafb40dd961b4cc7604432c140a61e189ea54c3ee75d14ba6e32b2f5b003ba89",
+    "wasm/src/grid.rs": "5579933346e102d87b5405c49f710ef58b641bac06d668a8047bf33514bde14e"
+  },
+  "environment": {
+    "date_local": "2026-12-31T16:26:03.076828+09:00",
+    "cpu": "Apple M1 Pro",
+    "os": "macOS 27.3.1 (26C91)",
+    "rustc": "1.101.0",
+    "llvm": "23.1.8",
+    "target": "aarch64-apple-darwin",
+    "profile": "release",
+    "additional_profile_settings": false,
+    "profiler_attached": false
+  },
+  "conditions": {
+    "width": 128,
+    "height": 128,
+    "warmup_updates": 100,
+    "timed_updates": 10000,
+    "repeats_per_workload_and_variant": 6,
+    "workloads": {
+      "glider": "[(1,0),(2,1),(0,2),(1,2),(2,2)]",
+      "random": "xorshift64 seed 0x123456789abcdef; high bit after each state update, row-major"
+    },
+    "execution": "fresh process and board per sample; sequential; alternate AB/BA and workload order",
+    "loop_counter_type": "i32 in both variants"
+  },
+  "variants": {
+    "baseline": "current row_slices implementation; u8 addition",
+    "accumulate_u32": "convert each of eight u8 inputs with u32::from, add as u32, cast final sum to u8 before next_state; otherwise unchanged"
+  },
+  "timing_summary": {
+    "glider": {
+      "baseline": {
+        "median_ms": 329.189417,
+        "min_ms": 321.154083,
+        "max_ms": 339.503416,
+        "all_ms": [
+          330.857459,
+          321.154083,
+          321.956708,
+          335.221584,
+          327.521375,
+          339.503416
+        ]
+      },
+      "accumulate_u32": {
+        "median_ms": 322.96020799999997,
+        "min_ms": 321.430542,
+        "max_ms": 352.378666,
+        "all_ms": [
+          352.378666,
+          321.430542,
+          322.529541,
+          323.390875,
+          325.996791,
+          322.111834
+        ]
+      },
+      "comparison": {
+        "time_reduction_pct": 1.8922871387448081,
+        "speedup": 1.0192878529481255
+      }
+    },
+    "random": {
+      "baseline": {
+        "median_ms": 438.5562295,
+        "min_ms": 435.512375,
+        "max_ms": 442.761042,
+        "all_ms": [
+          442.154209,
+          438.4705,
+          435.512375,
+          437.1815,
+          438.641959,
+          442.761042
+        ]
+      },
+      "accumulate_u32": {
+        "median_ms": 454.37743750000004,
+        "min_ms": 448.222416,
+        "max_ms": 482.826458,
+        "all_ms": [
+          455.28125,
+          453.473625,
+          449.030084,
+          448.222416,
+          482.826458,
+          469.616042
+        ]
+      },
+      "comparison": {
+        "time_reduction_pct": -3.607566586852018,
+        "speedup": 0.9651804717966436
+      }
+    }
+  },
+  "measurements": [
+    {
+      "round": 1,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 330.857459,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 1,
+      "workload": "glider",
+      "variant": "accumulate_u32",
+      "order": 2,
+      "total_ms": 352.378666,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 1,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 442.154209,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 1,
+      "workload": "random",
+      "variant": "accumulate_u32",
+      "order": 2,
+      "total_ms": 455.28125,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 2,
+      "workload": "random",
+      "variant": "accumulate_u32",
+      "order": 1,
+      "total_ms": 453.473625,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 2,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 438.4705,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 2,
+      "workload": "glider",
+      "variant": "accumulate_u32",
+      "order": 1,
+      "total_ms": 321.430542,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 2,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 321.154083,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 3,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 321.956708,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 3,
+      "workload": "glider",
+      "variant": "accumulate_u32",
+      "order": 2,
+      "total_ms": 322.529541,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 3,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 435.512375,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 3,
+      "workload": "random",
+      "variant": "accumulate_u32",
+      "order": 2,
+      "total_ms": 449.030084,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 4,
+      "workload": "random",
+      "variant": "accumulate_u32",
+      "order": 1,
+      "total_ms": 448.222416,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 4,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 437.1815,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 4,
+      "workload": "glider",
+      "variant": "accumulate_u32",
+      "order": 1,
+      "total_ms": 323.390875,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 4,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 335.221584,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 5,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 327.521375,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 5,
+      "workload": "glider",
+      "variant": "accumulate_u32",
+      "order": 2,
+      "total_ms": 325.996791,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 5,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 438.641959,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 5,
+      "workload": "random",
+      "variant": "accumulate_u32",
+      "order": 2,
+      "total_ms": 482.826458,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 6,
+      "workload": "random",
+      "variant": "accumulate_u32",
+      "order": 1,
+      "total_ms": 469.616042,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 6,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 442.761042,
+      "digest": "2cbbb72c6763189c"
+    },
+    {
+      "round": 6,
+      "workload": "glider",
+      "variant": "accumulate_u32",
+      "order": 1,
+      "total_ms": 322.111834,
+      "digest": "6f9d9f4435a690fa"
+    },
+    {
+      "round": 6,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 339.503416,
+      "digest": "6f9d9f4435a690fa"
+    }
+  ],
+  "codegen": {
+    "baseline": {
+      "static_instruction_count_including_cold_paths": 171,
+      "instruction_histogram": {
+        "stp": 9,
+        "add": 34,
+        "ldr": 5,
+        "cmp": 18,
+        "b.le": 2,
+        "ldp": 10,
+        "cneg": 1,
+        "mov": 20,
+        "neg": 1,
+        "b": 5,
+        "b.eq": 3,
+        "sub": 5,
+        "sdiv": 3,
+        "msub": 3,
+        "and": 3,
+        "sxtw": 3,
+        "mul": 5,
+        "csinc": 2,
+        "adds": 2,
+        "b.hs": 3,
+        "b.hi": 8,
+        "ldurb": 1,
+        "sturb": 1,
+        "cmn": 1,
+        "csel": 1,
+        "ld1.b": 7,
+        "addv.8b": 1,
+        "fmov": 1,
+        "b.ne": 2,
+        "ret": 1,
+        "adrp": 5,
+        "bl": 5
+      },
+      "non_panic_calls": [],
+      "ir_i8_vector_insertions": 8,
+      "ir_i8_vector_reduce_calls": 1
+    },
+    "accumulate_u32": {
+      "static_instruction_count_including_cold_paths": 171,
+      "instruction_histogram": {
+        "stp": 9,
+        "add": 34,
+        "ldr": 5,
+        "cmp": 18,
+        "b.le": 2,
+        "ldp": 10,
+        "cneg": 1,
+        "mov": 20,
+        "neg": 1,
+        "b": 5,
+        "b.eq": 3,
+        "sub": 5,
+        "sdiv": 3,
+        "msub": 3,
+        "and": 3,
+        "sxtw": 3,
+        "mul": 5,
+        "csinc": 2,
+        "adds": 2,
+        "b.hs": 3,
+        "b.hi": 8,
+        "ldurb": 1,
+        "sturb": 1,
+        "cmn": 1,
+        "csel": 1,
+        "ld1.b": 7,
+        "addv.8b": 1,
+        "fmov": 1,
+        "b.ne": 2,
+        "ret": 1,
+        "adrp": 5,
+        "bl": 5
+      },
+      "non_panic_calls": [],
+      "ir_i8_vector_insertions": 8,
+      "ir_i8_vector_reduce_calls": 1
+    },
+    "comparison": {
+      "full_assembly_text_equal": false,
+      "instruction_opcode_sequence_equal": true,
+      "instruction_histograms_equal": true,
+      "simd_reduction_and_fmov_retained": true
+    }
+  },
+  "verification": {
+    "debug_tests_each": "19 passed, 0 failed, 2 ignored",
+    "release_tests_each": "19 passed, 0 failed, 2 ignored",
+    "reference_coverage": "666 small initial patterns x 12 generations; 4 larger shapes x 3 seeds x 32 generations",
+    "benchmark_tests": "24 passed, 0 failed",
+    "glider_digest": "6f9d9f4435a690fa",
+    "random_digest": "2cbbb72c6763189c",
+    "digest_algorithm": "FNV-1a 64-bit outside timed region; matches earlier baseline",
+    "original_source_and_cargo_hashes_unchanged": true,
+    "profile_or_hardware_counters_remeasured": false,
+    "wasm_or_browser_compared": false
+  },
+  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-u32-sum-2026-12-31"
+}
