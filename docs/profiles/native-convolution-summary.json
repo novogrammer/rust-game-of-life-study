@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "status": "temporary-copy experiment only; not adopted",
+  "source_commit": "01819a09efed836d88f90f53c599c9b8003e46f3",
+  "source_sha256": {
+    "wasm/Cargo.toml": "441d95741d52aaa1b309ce20bf9967828fe0e409273311db038e968cce9685c3",
+    "wasm/Cargo.lock": "8aa3f149e217fd82aebdd88f025ac5145cba0647e0bce22bf9cace6604dc1a06",
+    "wasm/src/lib.rs": "5392941fd24d838fbac09076cf2ff739d8659ab763cb59faf7d399ffa4d13518",
+    "wasm/src/board.rs": "dafb40dd961b4cc7604432c140a61e189ea54c3ee75d14ba6e32b2f5b003ba89",
+    "wasm/src/grid.rs": "5579933346e102d87b5405c49f710ef58b641bac06d668a8047bf33514bde14e"
+  },
+  "environment": {
+    "date_local": "2026-12-31T16:43:36.940536+09:00",
+    "cpu": "Apple M1 Pro",
+    "os": "macOS 27.3.1 (26C91)",
+    "rustc": "1.101.0",
+    "llvm": "23.1.8",
+    "target": "aarch64-apple-darwin",
+    "profile": "release",
+    "additional_profile_settings": false,
+    "profiler_attached": false
+  },
+  "conditions": {
+    "width": 128,
+    "height": 128,
+    "warmup_updates": 100,
+    "timed_updates": 10000,
+    "repeats_per_workload_and_variant": 6,
+    "workloads": {
+      "glider": "[(1,0),(2,1),(0,2),(1,2),(2,2)]",
+      "random": "xorshift64 seed 0x123456789abcdef; high bit after each update, row-major"
+    },
+    "execution": "new process and board per sample; sequential; AB/BA and workload order alternate",
+    "update_timing_includes_both_passes": true,
+    "scratch_allocation_outside_timed_region": true,
+    "vectorization": "default enabled for both"
+  },
+  "variants": {
+    "baseline": "current row-slice eight-neighbor direct sum",
+    "two_pass": "horizontal sum of three source cells into reusable Board-owned Vec<u8>, then vertical sum of three intermediate cells minus original current state; apply same next_state and swap"
+  },
+  "timing_summary": {
+    "glider": {
+      "baseline": {
+        "median_ms": 322.5005,
+        "min_ms": 319.278875,
+        "max_ms": 364.909875,
+        "all_ms": [
+          364.909875,
+          323.74325,
+          323.347625,
+          319.919834,
+          321.653375,
+          319.278875
+        ]
+      },
+      "two_pass": {
+        "median_ms": 179.5790835,
+        "min_ms": 172.513958,
+        "max_ms": 230.085458,
+        "all_ms": [
+          184.97725,
+          201.931084,
+          230.085458,
+          174.180917,
+          172.7285,
+          172.513958
+        ]
+      },
+      "comparison": {
+        "time_reduction_pct": 44.31664958658978,
+        "speedup": 1.795868949292193
+      }
+    },
+    "random": {
+      "baseline": {
+        "median_ms": 438.71112500000004,
+        "min_ms": 433.553542,
+        "max_ms": 455.843167,
+        "all_ms": [
+          455.843167,
+          443.5865,
+          448.067208,
+          433.553542,
+          433.66375,
+          433.83575
+        ]
+      },
+      "two_pass": {
+        "median_ms": 173.429021,
+        "min_ms": 170.984167,
+        "max_ms": 183.9335,
+        "all_ms": [
+          183.9335,
+          180.749167,
+          171.850375,
+          175.007667,
+          170.984167,
+          171.634458
+        ]
+      },
+      "comparison": {
+        "time_reduction_pct": 60.46851535848333,
+        "speedup": 2.5296292539182357
+      }
+    }
+  },
+  "measurements": [
+    {
+      "round": 1,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 364.909875,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    },
+    {
+      "round": 1,
+      "workload": "glider",
+      "variant": "two_pass",
+      "order": 2,
+      "total_ms": 184.97725,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 1,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 455.843167,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    },
+    {
+      "round": 1,
+      "workload": "random",
+      "variant": "two_pass",
+      "order": 2,
+      "total_ms": 183.9335,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 2,
+      "workload": "random",
+      "variant": "two_pass",
+      "order": 1,
+      "total_ms": 180.749167,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 2,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 443.5865,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    },
+    {
+      "round": 2,
+      "workload": "glider",
+      "variant": "two_pass",
+      "order": 1,
+      "total_ms": 201.931084,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 2,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 323.74325,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    },
+    {
+      "round": 3,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 323.347625,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    },
+    {
+      "round": 3,
+      "workload": "glider",
+      "variant": "two_pass",
+      "order": 2,
+      "total_ms": 230.085458,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 3,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 448.067208,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    },
+    {
+      "round": 3,
+      "workload": "random",
+      "variant": "two_pass",
+      "order": 2,
+      "total_ms": 171.850375,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 4,
+      "workload": "random",
+      "variant": "two_pass",
+      "order": 1,
+      "total_ms": 175.007667,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 4,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 433.553542,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    },
+    {
+      "round": 4,
+      "workload": "glider",
+      "variant": "two_pass",
+      "order": 1,
+      "total_ms": 174.180917,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 4,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 319.919834,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    },
+    {
+      "round": 5,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 321.653375,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    },
+    {
+      "round": 5,
+      "workload": "glider",
+      "variant": "two_pass",
+      "order": 2,
+      "total_ms": 172.7285,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 5,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 1,
+      "total_ms": 433.66375,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    },
+    {
+      "round": 5,
+      "workload": "random",
+      "variant": "two_pass",
+      "order": 2,
+      "total_ms": 170.984167,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 6,
+      "workload": "random",
+      "variant": "two_pass",
+      "order": 1,
+      "total_ms": 171.634458,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 6,
+      "workload": "random",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 433.83575,
+      "digest": "2cbbb72c6763189c",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    },
+    {
+      "round": 6,
+      "workload": "glider",
+      "variant": "two_pass",
+      "order": 1,
+      "total_ms": 172.513958,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 96,
+        "scratch_capacity_bytes": 16384
+      }
+    },
+    {
+      "round": 6,
+      "workload": "glider",
+      "variant": "baseline",
+      "order": 2,
+      "total_ms": 319.278875,
+      "digest": "6f9d9f4435a690fa",
+      "memory": {
+        "object_bytes": 72,
+        "scratch_capacity_bytes": 0
+      }
+    }
+  ],
+  "codegen": {
+    "baseline": {
+      "static_instruction_count_including_cold_paths": 171,
+      "instruction_histogram": {
+        "stp": 9,
+        "add": 34,
+        "ldr": 5,
+        "cmp": 18,
+        "b.le": 2,
+        "ldp": 10,
+        "cneg": 1,
+        "mov": 20,
+        "neg": 1,
+        "b": 5,
+        "b.eq": 3,
+        "sub": 5,
+        "sdiv": 3,
+        "msub": 3,
+        "and": 3,
+        "sxtw": 3,
+        "mul": 5,
+        "csinc": 2,
+        "adds": 2,
+        "b.hs": 3,
+        "b.hi": 8,
+        "ldurb": 1,
+        "sturb": 1,
+        "cmn": 1,
+        "csel": 1,
+        "ld1.b": 7,
+        "addv.8b": 1,
+        "fmov": 1,
+        "b.ne": 2,
+        "ret": 1,
+        "adrp": 5,
+        "bl": 5
+      },
+      "non_panic_calls": [],
+      "ir_i8_vector_insertions": 8,
+      "ir_i8_vector_reduce_calls": 1
+    },
+    "two_pass": {
+      "static_instruction_count_including_cold_paths": 298,
+      "instruction_histogram": {
+        "stp": 8,
+        "add": 45,
+        "ldr": 18,
+        "cmp": 34,
+        "b.lt": 1,
+        "cneg": 1,
+        "b.le": 2,
+        "mov": 41,
+        "sub": 9,
+        "mul": 6,
+        "b.hi": 15,
+        "sdiv": 3,
+        "msub": 3,
+        "and": 10,
+        "sxtw": 3,
+        "b.hs": 5,
+        "ldrb": 7,
+        "csinc": 4,
+        "strb": 2,
+        "b.ne": 8,
+        "b": 6,
+        "ldp": 9,
+        "subs": 2,
+        "cmn": 3,
+        "ccmn": 1,
+        "cset": 2,
+        "movi.8b": 3,
+        "movi.16b": 3,
+        "b.eq": 2,
+        "adds": 2,
+        "csel": 1,
+        "tbnz": 1,
+        "sub.8b": 1,
+        "add.8b": 2,
+        "cmeq.8b": 2,
+        "bic.8b": 1,
+        "and.8b": 2,
+        "orr.8b": 1,
+        "str": 2,
+        "sub.16b": 1,
+        "add.16b": 2,
+        "cmeq.16b": 2,
+        "bic.16b": 1,
+        "and.16b": 2,
+        "orr.16b": 1,
+        "tbz": 1,
+        "ret": 1,
+        "adrp": 8,
+        "bl": 8
+      },
+      "non_panic_calls": [],
+      "ir_i8_vector_insertions": 0,
+      "ir_i8_vector_reduce_calls": 0,
+      "vertical_vector_widths_in_ir": [
+        "16",
+        "8"
+      ]
+    },
+    "comparison": {
+      "full_assembly_text_equal": false,
+      "instruction_opcode_sequence_equal": false,
+      "instruction_histograms_equal": false,
+      "simd_reduction_and_fmov_retained_in_both": false
+    }
+  },
+  "memory": {
+    "baseline_object_bytes": 72,
+    "two_pass_object_bytes": 96,
+    "baseline_scratch_capacity_bytes": 0,
+    "two_pass_scratch_capacity_bytes": 16384,
+    "additional_object_and_scratch_bytes": 16408,
+    "allocator_metadata_included": false,
+    "asymptotic_scratch": "O(width * height)"
+  },
+  "verification": {
+    "debug_tests_each": "19 passed, 0 failed, 2 ignored",
+    "release_tests_each": "19 passed, 0 failed, 2 ignored",
+    "reference_coverage": "666 small patterns x 12 generations; 4 rectangular/square shapes x 3 seeds x 32 generations",
+    "benchmarks": "24 passed, 0 failed",
+    "glider_digest": "6f9d9f4435a690fa",
+    "random_digest": "2cbbb72c6763189c",
+    "digest_algorithm": "FNV-1a 64-bit after timing; matches earlier baseline",
+    "original_source_and_cargo_hashes_unchanged": true,
+    "profiles_or_counters_remeasured": false,
+    "wasm_or_browser_compared": false
+  },
+  "artifact_directory": "/Users/novo/Documents/aptanastudio3workspace/rust-game-of-life-study-artifacts/native-convolution-2026-12-31"
+}
