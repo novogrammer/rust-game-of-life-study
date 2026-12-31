@@ -110,5 +110,6 @@
       ],
       "medianMs": 1460.0607920000002
     }
-  }
+  },
+  "experimentStatus": "Rejected tuning experiment; production calc_index restored to rem_euclid. Diagnostic variants were not adopted."
 }

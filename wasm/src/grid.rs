@@ -19,26 +19,8 @@ impl Grid{
         }
     }
     pub(crate) fn calc_index(&self,index_x:i32,index_y:i32) -> usize {
-        let width = self.width as i32;
-        let height = self.height as i32;
-        let x = if index_x >= 0 && index_x < width {
-            index_x
-        } else if index_x == -1 {
-            width - 1
-        } else if index_x == width {
-            0
-        } else {
-            index_x.rem_euclid(width)
-        } as usize;
-        let y = if index_y >= 0 && index_y < height {
-            index_y
-        } else if index_y == -1 {
-            height - 1
-        } else if index_y == height {
-            0
-        } else {
-            index_y.rem_euclid(height)
-        } as usize;
+        let x=index_x.rem_euclid(self.width as i32) as usize;
+        let y=index_y.rem_euclid(self.height as i32) as usize;
         y * (self.width as usize) + x
     }
     pub(crate) fn get(&self,index_x:i32,index_y:i32) -> u8{
